@@ -174,7 +174,7 @@
   const pHeart = $('#wtPheart');
   const syncHeart = () => pHeart.classList.toggle('is-liked', shown.classList.contains('is-liked'));
   faces.forEach(f => {
-    f.insertAdjacentHTML('afterbegin', '<div class="igp__head"><span class="igp__ring"><img src="assets/img/logo-white.png" alt=""></span><span class="igp__user">1659_wines</span><span class="igp__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>');
+    f.insertAdjacentHTML('afterbegin', '<div class="igp__head"><span class="igp__ring"><img src="assets/img/logo-white-360.png" alt=""></span><span class="igp__user">1659_wines</span><span class="igp__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>');
     $('.igp__media', f).insertAdjacentHTML('afterend',
       '<div class="igp__actions"><button class="igp__heart" type="button" aria-label="Like">' + IC.heart + '</button><button type="button" aria-label="Comment" tabindex="-1">' + IC.comment +
       '</button><button type="button" aria-label="Repost" tabindex="-1">' + IC.repost + '</button><button type="button" aria-label="Share" tabindex="-1">' + IC.share +

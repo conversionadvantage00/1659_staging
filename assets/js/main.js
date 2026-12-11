@@ -12,10 +12,12 @@
   /* ---------- smooth scroll ---------- */
   let lenis = null;
   if (!rm && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.09 });
+    lenis = new Lenis();   /* same smooth scroll as the La Motte and Head over Hills builds: Lenis 1.3.28, default easing (lerp 0.1), driven by the GSAP ticker */
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(t => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
+    window.lenis = lenis;   /* privacy.js uses it to hold the page still behind the age gate and the Cookie Policy */
+    if (document.documentElement.classList.contains('age-ask')) lenis.stop();
   }
   const goTo = (hash) => {
     const el = $(hash); if (!el) return;
@@ -278,13 +280,40 @@
 
   /* ---------- form ---------- */
   const form = $('#form');
+  /* 2026-12-11: sends through the Conversion Advantage form handler (ca-forms), same as Head over Hills.
+     Put the form's ca-forms address in the form's action attribute. Until it is set, or if a send fails,
+     the visitor gets a ready-written email to info@1659.co.za instead, so no enquiry is lost. */
+  const formStatus = $('#formStatus'), formBtn = $('button[type="submit"]', form);
+  const say = (text, mailto) => {
+    formStatus.textContent = text;
+    if (mailto) { const a = document.createElement('a'); a.href = mailto; a.textContent = 'Send it by email instead'; formStatus.append(' ', a); }
+    formStatus.hidden = !text;
+  };
+  const showThanks = () => {
+    $('.dm__fields', form).hidden = true; formStatus.hidden = true;
+    const t = $('#thanks'); t.hidden = false;
+    if (!rm) gsap.from(t, { opacity: 0, y: 20, duration: 0.8 });
+  };
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }   // name, surname and a real email are required before anything is shown as sent
-    // Demo only: the real build posts to the site's form handler, going to info@1659.co.za.
-    $$('input,textarea,button,label', form).forEach(el => { if (el.tagName !== 'LABEL' || true) el.style.display = 'none'; });
-    const t = $('#thanks'); t.hidden = false; t.style.display = 'block';
-    if (!rm) gsap.from(t, { opacity: 0, y: 20, duration: 0.8 });
+    if (!form.checkValidity()) { form.reportValidity(); return; }   // name, surname and a real email are required before anything is sent
+    const f = form.elements;
+    const subject = '1659 website enquiry from ' + f.name.value.trim() + ' ' + f.surname.value.trim();
+    const body = 'Name: ' + f.name.value + ' ' + f.surname.value + '\nEmail: ' + f.email.value + '\nContact number: ' + f.phone.value + '\nCountry / Region: ' + f.region.value + '\n\n' + f.msg.value;
+    const mailto = 'mailto:info@1659.co.za?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    const endpoint = form.getAttribute('action');
+    if (!endpoint) { location.href = mailto; say('Your email app has opened with your enquiry ready to send.'); return; }
+    const data = new FormData(form); data.set('_subject', subject);
+    formBtn.disabled = true; say('Sending…');
+    fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then(res => res.json().then(out => ({ status: res.status, out })))
+      .then(r => {
+        if (r.out && r.out.ok) { form.reset(); showThanks(); }
+        else if (r.status === 429) say('Too many enquiries were sent from this connection. Please try again in a few minutes.', mailto);
+        else say('Sorry, your enquiry could not be sent.', mailto);
+      })
+      .catch(() => say('Sorry, your enquiry could not be sent.', mailto))
+      .then(() => { formBtn.disabled = false; });
   });
   $$('[data-todo]').forEach(a => a.addEventListener('click', e => e.preventDefault()));
 })();

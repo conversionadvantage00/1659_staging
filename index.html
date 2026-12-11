@@ -1,25 +1,94 @@
 <!doctype html>
-<html lang="en" class="mC">
+<html lang="en-ZA" class="mC">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>1659 Wines | It's wine time</title>
 <meta name="description" content="1659 South Africa. Four wines, four moods and one question: what's your wine time?">
+<meta name="theme-color" content="#000000">
+<!-- age gate: decide before the page paints, so the gate never flashes for returning visitors (privacy.js does the rest) -->
+<script>(function(){try{var a=JSON.parse(localStorage.getItem('1659-age'));if(a&&a.ok&&a.until>Date.now())return}catch(e){}document.documentElement.classList.add('age-ask')})();</script>
+<!-- staging only: keeps search engines away. Remove this line when the site goes live on its own domain -->
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero.webp" media="(min-width: 900px)" fetchpriority="high">
 <link rel="stylesheet" href="assets/css/style.css">
-<link rel="icon" href="assets/img/logo-white.png">
-<meta property="og:title" content="1659 Wine Time">
+<!-- icons -->
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/meta/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/meta/favicon-16.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/meta/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/meta/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<!-- social sharing (WhatsApp, Facebook, LinkedIn, X). Absolute URLs: update the domain when the site moves off staging -->
+<link rel="canonical" href="https://conversionadvantage00.github.io/1659_staging/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="1659 South Africa">
+<meta property="og:title" content="1659 Wines | It's wine time">
 <meta property="og:description" content="1659 South Africa. Four wines, four moods and one question: what's your wine time?">
+<meta property="og:url" content="https://conversionadvantage00.github.io/1659_staging/">
+<meta property="og:image" content="https://conversionadvantage00.github.io/1659_staging/assets/img/meta/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The four 1659 wines in arched scenes from midday to late night, with the gold Jan van Riebeeck figure in the middle">
+<meta property="og:locale" content="en_ZA">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"1659 South Africa","url":"https://conversionadvantage00.github.io/1659_staging/","logo":"https://conversionadvantage00.github.io/1659_staging/assets/img/meta/icon-512.png","email":"info@1659.co.za","description":"1659 South Africa. Four wines, four moods and one question: what's your wine time?","sameAs":["https://www.instagram.com/1659_wines/","https://www.facebook.com/profile.php?id=61579976066362"]}
+</script>
 </head>
 <body>
 <!-- ## reviewed (2026-10-22): whole page read; order is hero, splash, slider, wines, events, find -->
 
+<!-- AGE GATE (2026-12-11): shown only while html has .age-ask, set by the head script. Yes is remembered for 30 days. -->
+<div class="age" id="age" role="dialog" aria-modal="true" aria-labelledby="ageTitle" aria-describedby="ageText">
+  <div class="age__box">
+    <img class="age__logo" src="assets/img/logo-white-360.png" width="360" height="360" alt="1659 South Africa">
+    <div data-age-view="ask">
+      <p class="eyebrow">Before we pour</p>
+      <h2 class="age__title" id="ageTitle">Are you <em>18</em> or older?</h2>
+      <p class="age__text" id="ageText">You must be of legal drinking age to enter this site.</p>
+      <div class="age__btns">
+        <button class="btn btn--solid" id="ageYes" type="button">Yes, I'm 18+</button>
+        <button class="btn btn--ghost" id="ageNo" type="button">No</button>
+      </div>
+    </div>
+    <div data-age-view="no" hidden>
+      <h2 class="age__title">Come back when you're&nbsp;<em>18.</em></h2>
+      <p class="age__text">This site is only for people of legal drinking age. Until then, find out more about alcohol at <a href="https://www.aware.org.za/" rel="noopener">aware.org.za</a>.</p>
+      <button class="btn btn--ghost" type="button" data-age="back">I made a mistake</button>
+    </div>
+    <p class="age__small">Not for sale to persons under the age of 18. Please enjoy responsibly.</p>
+  </div>
+</div>
+
+<!-- COOKIE CONSENT CARD (2026-12-11, same engine as Head over Hills). Appears after the age gate, bottom left, page stays usable. -->
+<aside class="ck" id="ck" role="region" aria-label="Cookie choices" tabindex="-1" data-lenis-prevent hidden>
+  <div class="ck__view" data-ck-view="main">
+    <h2 class="ck__title">Your privacy <em>matters.</em></h2>
+    <p class="ck__text">We use essential cookies to keep our website working. With your permission, we may also use optional cookies to understand how visitors use our website and improve your experience. <button type="button" class="ck__inl" data-ck="policy">Cookie Policy</button></p>
+    <div class="ck__btns">
+      <button class="ck__btn" type="button" data-ck="accept">Accept all</button>
+      <button class="ck__btn" type="button" data-ck="reject">Reject optional</button>
+    </div>
+    <button class="ck__link" type="button" data-ck="manage">Manage preferences</button>
+  </div>
+  <div class="ck__view" data-ck-view="pick" hidden>
+    <h2 class="ck__title">Cookie <em>preferences.</em></h2>
+    <ul class="ck__rows" id="ckpList"></ul>
+    <div class="ck__btns">
+      <button class="ck__btn" type="button" data-ck="save">Save preferences</button>
+      <button class="ck__btn" type="button" data-ck="accept">Accept all</button>
+    </div>
+    <button class="ck__link" type="button" data-ck="reject">Reject optional</button>
+  </div>
+</aside>
+
 <!-- NAV -->
 <header class="nav" id="nav">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="navGoo" x="-20%" y="-90%" width="140%" height="280%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter></svg>
-  <a class="nav__logo" href="#top" aria-label="1659 South Africa, home"><img src="assets/img/logo-white.png" alt="1659 South Africa"></a>
+  <a class="nav__logo" href="#top" aria-label="1659 South Africa, home"><img src="assets/img/logo-white-360.png" width="360" height="360" alt="1659 South Africa"></a>
   <nav class="nav__links" aria-label="Main">
     <a href="#winetime">Your wine time</a>
     <a href="#wines">The wines</a>
@@ -52,12 +121,17 @@
   if('IntersectionObserver' in window)new IntersectionObserver(function(e){e[0].isIntersecting?start():stop()}).observe(box);else start();})();</script>
   <div class="hero__text">
     <p class="hero__line">Welcome to 1659</p>
-    <p class="hero__line hero__line--big">Good wine. Good company. <em>No rush.</em></p>
-    <p class="hero__sub">Four wines, four moods. Scroll down and find the one for yours.</p>
+    <h1 class="hero__line hero__line--big">Good wine. Good company. <em>No rush.</em></h1>
+    <p class="hero__sub"><span class="only-d">Four wines, four moods. Let's start where every good glass does: with the fruit.</span><span class="only-m">Four wines, four moods. Scroll down and find the one for yours.</span></p>
   </div>
 </section>
 
-
+<!-- SAUVIGNON BLANC SPLASH (scroll scene in its own frame; assets/js/splash.js feeds it the scroll position) -->
+<section class="splash" id="splash" aria-label="1659 Sauvignon Blanc, the fruit and the pour">
+  <div class="splash__pin">
+    <iframe class="splash__frame" id="splashFrame" title="1659 Sauvignon Blanc scroll animation" data-src="assets/scene/sauvignon-blanc.html?embed=1" tabindex="-1"></iframe>
+  </div>
+</section>
 
 <!-- STATEMENT: sits between the fruit scene and the slider -->
 <section class="statement" id="statement" aria-label="Wine doesn't need an occasion">
@@ -252,7 +326,7 @@
 <section class="events" id="events">
   <p class="eyebrow">What are we doing this weekend?</p>
   <h2>Follow 1659 and you'll be the first to know.</h2>
-  <div class="ig" id="ig">
+  <div class="ig" id="ig" data-lenis-prevent-horizontal>
     <figure class="ig__card">
       <div class="ig__inner">
         <img src="assets/img/ev-golf.webp" width="560" height="635" loading="lazy" alt="1659 Instagram post: KykNET Celeb Gholfdag, good company, great golf and wine to finish. A group of friends around a golf cart.">
@@ -277,9 +351,10 @@
 
 <!-- FIND US -->
 <section class="find" id="find">
-    <form class="form form--ig" id="form" novalidate>
+    <!-- action: paste the 1659 ca-forms address here (https://forms.conversionadvantage.com/f/...). Empty = enquiries open a ready-written email to info@1659.co.za -->
+    <form class="form form--ig" id="form" action="" method="POST" novalidate>
     <header class="dm__head">
-      <span class="dm__avatar"><img src="assets/img/logo-white.png" alt=""></span>
+      <span class="dm__avatar"><img src="assets/img/logo-white-360.png" width="360" height="360" alt=""></span>
       <div class="dm__who"><b>1659_wines</b><small>Active now</small></div>
       <span class="dm__dots" aria-hidden="true"><i></i><i></i><i></i></span>
     </header>
@@ -298,6 +373,9 @@
       </div>
       <label>Country / Region<input name="region" autocomplete="country-name" placeholder="Where in the world?"></label>
       <label>Your enquiry<textarea name="msg" rows="3" placeholder="Ask us about the wines, stockists or events"></textarea></label>
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+      <p class="form__note">Your details are only used to answer your enquiry. See our <button type="button" data-ck="policy">Cookie Policy</button> for what this site stores.</p>
+      <p class="form__status" id="formStatus" role="status" aria-live="polite" hidden></p>
       <button class="btn btn--solid dm__send" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span>Send enquiry</span></button>
     </div>
     <p class="form__thanks" id="thanks" hidden>Got your enquiry. We'll be in touch soon. <span aria-hidden="true">&#9829;</span></p>
@@ -306,18 +384,41 @@
 </main>
 
 <footer class="foot">
-  <img src="assets/img/logo-white.png" alt="1659 South Africa">
-  <p>info@1659.co.za</p>
-  <p class="foot__small">1659 is made by Leopard's Leap Family Vineyards, Franschhoek.</p>
+  <img src="assets/img/logo-white-360.png" width="360" height="360" alt="1659 South Africa">
+  <p><a href="mailto:info@1659.co.za">info@1659.co.za</a></p>
   <p class="foot__small">Not for sale to persons under the age of 18. Please enjoy responsibly.</p>
   <p class="foot__small">&copy; 1659 South Africa 2026</p>
+  <p class="foot__legal"><button type="button" data-ck="policy">Cookie Policy</button><button type="button" data-ck="manage">Cookie Preferences</button><a href="https://www.aware.org.za/" target="_blank" rel="noopener">Drink responsibly</a></p>
+  <p class="foot__ca">Powered by <a href="https://conversionadvantagemicrosites.co.za/" target="_blank" rel="noopener"><strong>CA Microsites</strong></a>, a <a href="https://conversionadvantage.co.za/" target="_blank" rel="noopener">Conversion Advantage</a> platform</p>
 </footer>
+
+<!-- COOKIE POLICY (2026-12-11): written from what this site actually stores. Update it before adding any tracking. -->
+<dialog class="pol" id="pol" aria-labelledby="polTitle">
+  <button class="pol__close" type="button" data-ck="polclose" aria-label="Close Cookie Policy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  <div class="pol__body" data-lenis-prevent>
+    <h2 id="polTitle">Cookie Policy</h2>
+    <p class="pol__date">Last updated 11 December 2026</p>
+    <h3>What we store</h3>
+    <p>This website does not set analytics or marketing cookies. It saves two small records in your browser&rsquo;s local storage. The first, named 1659-age, remembers for 30 days that you confirmed you are 18 or older, so we do not ask again on every visit. The second, named 1659-consent, remembers your cookie choice, the date you made it and the version of this policy you saw.</p>
+    <h3>Optional cookies</h3>
+    <p>We do not currently use analytics or marketing cookies. If we add them in future, they will stay switched off until you agree to them, and this policy and the Cookie Preferences panel will be updated first.</p>
+    <h3>Other services</h3>
+    <p>To show the page, your browser fetches our typeface from Google Fonts and our animation code from cdnjs (Cloudflare), which means those services receive your IP address. Links to Instagram and Facebook open those services, which may set their own cookies under their own policies.</p>
+    <h3>Your choices</h3>
+    <p>You can change or withdraw your choice at any time using Cookie Preferences in the footer of this website. You can also remove stored data through your browser settings.</p>
+    <h3>Contact</h3>
+    <p>For questions about how we handle your personal information, please email <a href="mailto:info@1659.co.za">info@1659.co.za</a>.</p>
+    <p><button class="pol__prefs" type="button" data-ck="manage">Open Cookie Preferences</button></p>
+  </div>
+</dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="assets/js/lenis.min.js"></script>
+<script src="assets/js/privacy.js"></script>
 <script src="assets/js/main.js"></script>
 <script src="assets/js/sky.js"></script>
+<script src="assets/js/splash.js"></script>
 <script src="assets/js/slider.js"></script>
 <script src="assets/js/phone-slider.js"></script>
 </body>

@@ -1,0 +1,6 @@
+# 1659 South Africa. Search engines may crawl everything.
+# While on staging, index.html also carries a noindex tag. Remove that tag at launch.
+User-agent: *
+Allow: /
+
+Sitemap: https://conversionadvantage00.github.io/1659_staging/sitemap.xml
