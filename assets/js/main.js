@@ -149,7 +149,9 @@
   const pauseOff = (sel, target) => { const host = $(sel); if (!host || !('IntersectionObserver' in window)) return;
     new IntersectionObserver(es => host.classList.toggle('is-in', es[0].isIntersecting), { rootMargin: '10% 0px' }).observe(target || host); };
   pauseOff('.wt'); pauseOff('.hero');
-  addEventListener('load', () => ScrollTrigger.refresh());
+  /* 2026-12-11: wait for any smooth scroll to finish before re-measuring, so early scrollers never see the page jump */
+  const settledRefresh = () => (lenis && lenis.isScrolling) ? setTimeout(settledRefresh, 150) : ScrollTrigger.refresh();
+  addEventListener('load', settledRefresh);
 
   /* ---------- text motion ----------
      Headlines: each word rises out of a clipped line, one after another (a mask reveal, not a fade).

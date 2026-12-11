@@ -22,7 +22,13 @@
     var go = function () { frame.src = frame.getAttribute('data-src'); };
     if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 200);
   }
-  window.addEventListener('load', function () { setTimeout(load, 300); if (window.ScrollTrigger) ScrollTrigger.refresh(); });
+  /* 2026-12-11: re-measure only once the page has stopped moving. A refresh in the middle of a smooth scroll made the page jump. */
+  function settledRefresh() {
+    if (!window.ScrollTrigger) return;
+    if (window.lenis && window.lenis.isScrolling) { setTimeout(settledRefresh, 150); return; }
+    ScrollTrigger.refresh();
+  }
+  window.addEventListener('load', function () { setTimeout(load, 300); settledRefresh(); });
 
   function tick() {
     if (ready) {
@@ -57,9 +63,10 @@
     if (e.source !== frame.contentWindow || !e.data) return;
     if (e.data.ready) {
       ready = true; lastP = -1;
+      sec.classList.add('is-ready'); /* the frame takes the mouse only now (see style.css .splash__frame) */
     } else if (e.data.failed) {
       sec.classList.remove('is-live');
-      if (window.ScrollTrigger) setTimeout(function () { ScrollTrigger.refresh(); }, 50);
+      setTimeout(settledRefresh, 50);
     } else if (e.data.wheel) {
       wheel(e.data.wheel);
     } else if (e.data.go) {

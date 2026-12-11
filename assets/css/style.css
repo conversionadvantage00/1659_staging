@@ -452,7 +452,10 @@ main,.foot{position:relative}
 .splash.is-live{height:620svh}
 .splash__pin{position:sticky;top:0;height:100svh;overflow:hidden}
 .splash__pin::before{content:"";position:absolute;left:0;right:0;top:0;height:18vh;z-index:2;pointer-events:none;background:linear-gradient(var(--bg),rgba(0,0,0,0))}
-.splash__frame{display:block;width:100%;height:100%;border:0;background:#050705}
+.splash__frame{display:block;width:100%;height:100%;border:0;background:#050705;pointer-events:none}
+/* 2026-12-11: while the scene is still loading it cannot pass wheel turns on, so a turn over it scrolled the page natively and skipped
+   the smooth scroll (the jump). Until the scene says it is ready, the mouse goes straight to the page; after that the scene forwards it. */
+.splash.is-ready .splash__frame{pointer-events:auto}
 .rm .splash.is-live{height:100svh}
 /* ## reviewed (2026-10-22): glow and map rules removed, DM form single column, splash added */
 
@@ -743,3 +746,73 @@ html.age-leaving .age{animation:ageOut .7s cubic-bezier(.4,0,.2,1) both}
 @media (hover:hover){.foot__legal a:hover,.foot__legal button:hover{color:#fff}}
 .foot__ca{margin-top:22px;font-size:11px;letter-spacing:.08em;color:rgba(169,164,156,.7)}
 .foot__ca a:hover{color:#fff}
+
+/* ===================== READABILITY (2026-12-11) =====================
+   Megan: the type looked so thin it seemed pixelated. Three causes, fixed here in one place:
+   1. Baskervville was used at its lightest weight (400) everywhere. Body copy now uses 500, headings 500, small labels and buttons 600.
+   2. Small uppercase labels were spread out to .2em to .34em, so each letter stood alone. Now .12em to .16em and a little bigger.
+   3. "antialiased" smoothing makes light text on black even thinner on Macs. Back to the browser default.
+   The thin spaced-out caps lines (arch wine names, Welcome to 1659, the small statement line, kickers, Pairs with, awards) were removed from index.html. */
+:root{--gold-text:#C6AF78}
+body{font-weight:500;-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto}
+h1,h2,h3,.hero__line--big,.scene__name,.igp__tile h3,.age__title,.ck__title,.pol h2{font-weight:500}
+.hero__sub,.scene__strap,.hd__time{font-weight:500}
+.scene__text{opacity:1;color:#ECE6DC;font-size:16px;line-height:1.55}
+
+/* small uppercase labels: bigger, heavier, tighter */
+.eyebrow,.wt__head .eyebrow{font-size:clamp(13px,1vw,16px);letter-spacing:.16em;font-weight:600}
+.nav__links{letter-spacing:.14em;font-weight:600}
+.btn{font-size:13px;letter-spacing:.14em;font-weight:600}
+.btn--dl{font-size:13px;letter-spacing:.12em}
+.ck__btn{letter-spacing:.12em;font-weight:600}
+.igp__tile-top,.scene__pair,.stop small,.wt__hint,.wt__playme,.wt__cta .wt__hint{letter-spacing:.14em;font-weight:600}
+.igp__cta{letter-spacing:.12em;font-weight:600}
+.form label,.form--ig label{letter-spacing:.12em;font-weight:600;font-size:11.5px}
+.pol h3{letter-spacing:.16em;font-weight:600}
+.foot__small{font-size:13px;font-weight:500}
+.foot__legal{font-weight:600}
+.mC .wt__head h2{font-size:14px;letter-spacing:.16em;font-weight:600}
+.mC .wt__wname,.mC .wt__playtext{letter-spacing:.16em;font-weight:600}
+.mC .wt__hint{letter-spacing:.16em!important;font-weight:600}
+/* the kicker above each wine name is gone, so the name moves up into its place */
+.scene__name{top:12%}
+
+/* ===================== SECTION SPACING (2026-12-11) =====================
+   One rule for the whole page, measured from the last thing you can see in one section to the first thing in the next:
+     between sections                      = 2 x --sp   (desktop 280px, phones 144px)
+     a heading and the block it introduces = 1 x --sp   ("Since you're here, meet the lineup" above the wine panels)
+   Full-screen scenes (fruit scene, wine panels) count as content at their edges.
+   Earlier layers of section padding further up this file are overridden here, so change spacing in this block only. */
+:root{--sp:72px}
+@media (min-width:900px){:root{--sp:140px}}
+
+/* statement: no longer stretched to 70% of the screen (it floated in about 400px of black).
+   Its large line carries about 10px of its own line spacing above the letters, so the top padding is 10px less. */
+.statement{min-height:0;padding-top:calc(var(--sp) - 10px);padding-bottom:var(--sp)}
+
+/* the fruit scene now fades out at the bottom the way it fades in at the top, instead of ending on a hard bright line */
+.splash__pin::after{content:"";position:absolute;left:0;right:0;bottom:0;height:18vh;z-index:2;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),var(--bg))}
+
+@media (min-width:900px){
+  /* wine time slider: its first and last content sit one unit in from its edges (it had its own 104px and 129px) */
+  .wt__inner{padding-top:calc(var(--sp) - 13px);padding-bottom:calc(var(--sp) + 11px)}
+  .wines-head h2{margin-top:0}
+  /* the wine names sit 12% down each panel, so the heading's bottom padding makes up the rest of one unit */
+  .wines-head{padding-bottom:max(0px,calc(var(--sp) - 12svh))}
+  /* events follows the wine panels, whose tasting note buttons sit 9% up from the bottom
+     (the panels get wrapped in a pin container when they stick, so this targets .events directly) */
+  .events{padding-top:max(var(--sp),calc(var(--sp) * 2 - 9svh))}
+}
+
+@media (max-width:899px){
+  .hero__text{padding-bottom:var(--sp)}
+  .hero ~ .statement,.hero + .statement{padding-top:calc(var(--sp) - 10px)}
+  /* the slider's own content starts 102px down on phones */
+  .statement{padding-bottom:max(0px,calc(var(--sp) * 2 - 102px))}
+  .wines-head,.events,.find{padding-top:var(--sp);padding-bottom:var(--sp)}
+  .foot{padding-top:var(--sp)}
+  /* phones: the wine names sit 84px into each panel, so the heading needs no bottom padding of its own */
+  .wines-head{padding-bottom:0}
+  /* phones: the last tasting note button sits 28px above the bottom of its panel */
+  .events{padding-top:calc(var(--sp) * 2 - 28px)}
+}
