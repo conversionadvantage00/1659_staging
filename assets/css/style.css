@@ -816,3 +816,85 @@ h1,h2,h3,.hero__line--big,.scene__name,.igp__tile h3,.age__title,.ck__title,.pol
   /* phones: the last tasting note button sits 28px above the bottom of its panel */
   .events{padding-top:calc(var(--sp) * 2 - 28px)}
 }
+
+
+/* BUY: "Pick your bottle". Instagram story rings; tap one and the bottle flies down to the stage, hearts float up,
+   and the card links to wine.co.za. Bottles use tight crops (assets/img/bottle-*.webp) so all four are the same size. */
+.buy{position:relative;padding:var(--sp) var(--pad);overflow:hidden;background:radial-gradient(60% 50% at 50% 62%,rgba(134,117,77,.14),transparent 70%),var(--bg)}
+.buy__head{text-align:center;max-width:760px;margin:0 auto}
+.buy__head h2{font-size:clamp(40px,4.6vw,72px);font-weight:500;line-height:1;letter-spacing:-.015em;text-wrap:balance}
+.buy__head h2 em{color:var(--gold-text)}
+.buy__lede{margin-top:16px;color:#ddd}
+.buy__stories{margin:56px auto 0;max-width:1000px}
+.buy__bar{display:flex;align-items:center;gap:12px;padding:0 8px 18px;color:#ddd;font-size:15px}
+.buy__bar img{width:34px;height:34px;border-radius:50%;background:#111;border:1px solid #333;padding:3px}
+.buy__bar b{font-weight:600}
+.buy__bar a:hover{color:var(--gold-text)}
+.buy__bar .dots{margin-left:auto;letter-spacing:.1em;opacity:.6}
+.buy__row{display:flex;justify-content:space-between;gap:28px;padding:90px 8px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.buy__row::-webkit-scrollbar{display:none}
+.story{--c1:#C9E265;--c2:#86754D;--tint:#24301a;flex:0 0 auto;width:180px;scroll-snap-align:center;text-align:center;position:relative;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.story__ring{position:relative;display:block;width:180px;height:180px;border-radius:50%;padding:6px;
+  background:conic-gradient(from 200deg,var(--c1),var(--c2),var(--c1),#fff8,var(--c1));transition:transform .35s cubic-bezier(.3,1.6,.5,1),filter .35s}
+.story__disc{display:block;width:100%;height:100%;border-radius:50%;border:5px solid #000;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--c1) 55%,#000),var(--tint) 70%)}
+.story__bottle{position:absolute;left:50%;bottom:14px;height:250px;width:auto;transform:translateX(-50%);pointer-events:none;
+  -webkit-mask:linear-gradient(#000,#000) top/100% 174px no-repeat,radial-gradient(circle at 50% calc(100% - 76px),#000 79px,transparent 80px);
+          mask:linear-gradient(#000,#000) top/100% 174px no-repeat,radial-gradient(circle at 50% calc(100% - 76px),#000 79px,transparent 80px);
+  filter:drop-shadow(0 18px 22px rgba(0,0,0,.55));animation:buyBob 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes buyBob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.story__name{display:block;margin-top:14px;font-size:16px;font-weight:600;letter-spacing:.02em}
+.story__hint{display:block;font-size:13px;color:#999}
+.story:hover .story__ring,.story:focus-visible .story__ring{transform:scale(1.05)}
+.story:focus-visible{outline:none}
+.story:focus-visible .story__name{text-decoration:underline;text-underline-offset:4px}
+.story.is-picked .story__ring{filter:grayscale(1) brightness(.6)}
+.story.is-picked .story__bottle{opacity:0}
+.story__plus{position:absolute;right:8px;top:136px;width:38px;height:38px;border-radius:50%;background:#fff;color:#000;
+  font:600 26px/32px -apple-system,system-ui,sans-serif;border:3px solid #000;transform:scale(0);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.story.is-picked .story__plus{transform:scale(1)}
+.story--sb{--c1:#C9E265;--c2:#5E8C2F;--tint:#16200f}
+.story--cr{--c1:#C0263D;--c2:#5A0D1A;--tint:#1d0508}
+.story--ro{--c1:#F4A7BE;--c2:#C2577A;--tint:#2a0f18}
+.story--sr{--c1:#D63B6A;--c2:#7A1238;--tint:#22060f}
+.buy__stage{position:relative;max-width:1000px;margin:56px auto 0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:56px}
+.buy__floor{position:relative;height:580px}
+.buy__glow{position:absolute;left:50%;bottom:0;width:380px;height:80px;transform:translateX(-50%);border-radius:50%;
+  background:radial-gradient(closest-side,var(--glow,rgba(201,226,101,.45)),transparent);transition:background .5s}
+.buy__bottle{position:absolute;left:50%;bottom:24px;height:530px;width:auto;transform:translateX(-50%);filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+.buy__empty{position:absolute;left:50%;bottom:220px;transform:translateX(-50%);width:190px;text-align:center;color:#888;font-size:16px;font-style:italic}
+.buy__empty span{display:block;font-size:30px;font-style:normal;animation:buyBob 2.4s ease-in-out infinite}
+.buy__heart{position:absolute;left:50%;width:36px;height:36px;margin-left:-18px;pointer-events:none;z-index:5;filter:drop-shadow(0 4px 10px rgba(0,0,0,.5))}
+.buy__card{padding-bottom:10px}
+.buy__card[hidden]{display:none}
+.buy__line{font-style:italic;color:var(--gold-text);font-size:18px}
+.buy__card h3{font-size:clamp(34px,3.4vw,52px);font-weight:500;line-height:1.02;margin-top:4px}
+.buy__text{margin-top:14px;color:#e6e0d6;max-width:440px}
+.buy__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.buy__btns .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px}
+.buy__btns .btn--solid:hover{background:#d4143a;border-color:#d4143a;color:#fff}
+.buy__where{margin-top:14px;font-size:14px;color:#aaa;max-width:420px}
+.buy__small{margin-top:22px;font-size:13px;color:#888}
+@media (max-width:899px){
+  .buy{padding:var(--sp) 0}
+  .buy__head{padding:0 var(--pad)}
+  .buy__stories{margin-top:36px}
+  .buy__bar{padding:0 20px 10px}
+  .buy__row{justify-content:flex-start;gap:18px;padding:64px 20px 6px}
+  .story{width:120px}
+  .story__ring{width:120px;height:120px;padding:4px}
+  .story__disc{border-width:4px}
+  .story__bottle{height:170px;bottom:10px;
+    -webkit-mask:linear-gradient(#000,#000) top/100% 120px no-repeat,radial-gradient(circle at 50% calc(100% - 50px),#000 52px,transparent 53px);
+            mask:linear-gradient(#000,#000) top/100% 120px no-repeat,radial-gradient(circle at 50% calc(100% - 50px),#000 52px,transparent 53px)}
+  .story__plus{width:30px;height:30px;font-size:20px;line-height:24px;top:88px;right:2px}
+  .story__name{font-size:14px}
+  .story__hint{display:none}
+  .buy__stage{grid-template-columns:1fr;gap:0;margin-top:24px;padding:0 var(--pad)}
+  .buy__floor{height:440px}
+  .buy__bottle{height:400px;bottom:20px}
+  .buy__glow{width:300px}
+  .buy__empty{bottom:170px}
+  .buy__card{padding-bottom:0}
+  .buy__btns .btn{flex:1 1 100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.story__bottle,.buy__empty span{animation:none}}

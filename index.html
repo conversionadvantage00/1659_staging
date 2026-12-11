@@ -11,9 +11,9 @@
 <!-- staging only: keeps search engines away. Remove this line when the site goes live on its own domain -->
 <meta name="robots" content="noindex, nofollow">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/baskervville-normal-latin.woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/fonts.css?v=20261211">
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261212">
 <link rel="preload" as="image" href="assets/img/hero.webp" media="(min-width: 900px)" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/style.css?v=20261211">
+<link rel="stylesheet" href="assets/css/style.css?v=20261212">
 <!-- icons -->
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/meta/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/meta/favicon-16.png">
@@ -124,10 +124,65 @@
   </div>
 </section>
 
+<!-- BUY: pick your bottle (assets/js/buy.js). Every bottle sends people to wine.co.za for stockists. -->
+<section class="buy" id="buy" aria-labelledby="buyTitle">
+  <div class="buy__head">
+    <h2 id="buyTitle">Pick your <em>bottle.</em></h2>
+    <p class="buy__lede">Tap a wine and we'll point you to the shelf.</p>
+  </div>
+  <div class="buy__stories">
+    <div class="buy__bar">
+      <img src="assets/img/logo-white-360.webp" alt="" width="34" height="34" loading="lazy">
+      <a href="https://www.instagram.com/1659_wines/" target="_blank" rel="noopener"><b>1659_wines</b></a>
+      <span class="dots" aria-hidden="true">&middot;&middot;&middot;</span>
+    </div>
+    <div class="buy__row" role="list">
+      <button class="story story--sb" data-wine="sb" role="listitem" aria-label="Sauvignon Blanc: show where to buy" style="--d:0s">
+        <span class="story__ring"><span class="story__disc"></span><img class="story__bottle" src="assets/img/bottle-sauvignon.webp" alt="" width="450" height="1767" loading="lazy" decoding="async"></span>
+        <span class="story__plus" aria-hidden="true">+</span>
+        <span class="story__name">Sauvignon Blanc</span><span class="story__hint">Zesty, tropical</span>
+      </button>
+      <button class="story story--cr" data-wine="cr" role="listitem" aria-label="Classic Red: show where to buy" style="--d:-.9s">
+        <span class="story__ring"><span class="story__disc"></span><img class="story__bottle" src="assets/img/bottle-classic.webp" alt="" width="484" height="1900" loading="lazy" decoding="async"></span>
+        <span class="story__plus" aria-hidden="true">+</span>
+        <span class="story__name">Classic Red</span><span class="story__hint">Deep, dark fruit</span>
+      </button>
+      <button class="story story--ro" data-wine="ro" role="listitem" aria-label="Natural Sweet Rosé: show where to buy" style="--d:-1.8s">
+        <span class="story__ring"><span class="story__disc"></span><img class="story__bottle" src="assets/img/bottle-rose.webp" alt="" width="415" height="1637" loading="lazy" decoding="async"></span>
+        <span class="story__plus" aria-hidden="true">+</span>
+        <span class="story__name">Natural Sweet Rosé</span><span class="story__hint">Strawberry soft</span>
+      </button>
+      <button class="story story--sr" data-wine="sr" role="listitem" aria-label="Sweet Red: show where to buy" style="--d:-2.7s">
+        <span class="story__ring"><span class="story__disc"></span><img class="story__bottle" src="assets/img/bottle-sweetred.webp" alt="" width="503" height="1989" loading="lazy" decoding="async"></span>
+        <span class="story__plus" aria-hidden="true">+</span>
+        <span class="story__name">Sweet Red</span><span class="story__hint">Berries and spice</span>
+      </button>
+    </div>
+  </div>
+  <div class="buy__stage">
+    <div class="buy__floor" aria-hidden="true">
+      <div class="buy__glow" id="buyGlow"></div>
+      <p class="buy__empty" id="buyEmpty"><span>&uarr;</span>Go on, pick one.</p>
+      <img class="buy__bottle" id="buyBottle" alt="" hidden>
+    </div>
+    <div class="buy__card" id="buyCard" aria-live="polite" hidden>
+      <p class="buy__line" id="buyLine">Good choice.</p>
+      <h3 id="buyName"></h3>
+      <p class="buy__text" id="buyText"></p>
+      <div class="buy__btns">
+        <a class="btn btn--solid" href="https://wine.co.za/" target="_blank" rel="noopener">Find where to buy <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn" id="buyNote" href="#" download>Tasting note (PDF)</a>
+      </div>
+      <p class="buy__where">Opens wine.co.za, where you can see the shops and online stores that stock 1659.</p>
+      <p class="buy__small">Enjoy responsibly. Not for sale to persons under the age of 18.</p>
+    </div>
+  </div>
+</section>
+
 <!-- SAUVIGNON BLANC SPLASH (scroll scene in its own frame; assets/js/splash.js feeds it the scroll position) -->
 <section class="splash" id="splash" aria-label="1659 Sauvignon Blanc, the fruit and the pour">
   <div class="splash__pin">
-    <iframe class="splash__frame" id="splashFrame" title="1659 Sauvignon Blanc scroll animation" data-src="assets/scene/sauvignon-blanc.html?embed=1&amp;v=20261211" tabindex="-1"></iframe>
+    <iframe class="splash__frame" id="splashFrame" title="1659 Sauvignon Blanc scroll animation" data-src="assets/scene/sauvignon-blanc.html?embed=1&amp;v=20261212" tabindex="-1"></iframe>
   </div>
 </section>
 
@@ -401,11 +456,12 @@
 <script src="assets/js/vendor/gsap.min.js"></script>
 <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/js/lenis.min.js"></script>
-<script src="assets/js/privacy.js?v=20261211"></script>
-<script src="assets/js/main.js?v=20261211"></script>
-<script src="assets/js/sky.js?v=20261211"></script>
-<script src="assets/js/splash.js?v=20261211"></script>
-<script src="assets/js/slider.js?v=20261211"></script>
-<script src="assets/js/phone-slider.js?v=20261211"></script>
+<script src="assets/js/privacy.js?v=20261212"></script>
+<script src="assets/js/main.js?v=20261212"></script>
+<script src="assets/js/sky.js?v=20261212"></script>
+<script src="assets/js/splash.js?v=20261212"></script>
+<script src="assets/js/slider.js?v=20261212"></script>
+<script src="assets/js/phone-slider.js?v=20261212"></script>
+<script src="assets/js/buy.js?v=20261212"></script>
 </body>
 </html>
