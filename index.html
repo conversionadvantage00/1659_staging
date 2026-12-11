@@ -10,11 +10,10 @@
 <script>(function(){try{var a=JSON.parse(localStorage.getItem('1659-age'));if(a&&a.ok&&a.until>Date.now())return}catch(e){}document.documentElement.classList.add('age-ask')})();</script>
 <!-- staging only: keeps search engines away. Remove this line when the site goes live on its own domain -->
 <meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/baskervville-normal-latin.woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/fonts.css?v=20261211">
 <link rel="preload" as="image" href="assets/img/hero.webp" media="(min-width: 900px)" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=20261211">
 <!-- icons -->
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/meta/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/meta/favicon-16.png">
@@ -44,7 +43,7 @@
 <!-- AGE GATE (2026-12-11): shown only while html has .age-ask, set by the head script. Yes is remembered for 30 days. -->
 <div class="age" id="age" role="dialog" aria-modal="true" aria-labelledby="ageTitle" aria-describedby="ageText">
   <div class="age__box">
-    <img class="age__logo" src="assets/img/logo-white-360.png" width="360" height="360" alt="1659 South Africa">
+    <img class="age__logo" src="assets/img/logo-white-360.webp" width="360" height="360" alt="1659 South Africa">
     <div data-age-view="ask">
       <p class="eyebrow">Before we pour</p>
       <h2 class="age__title" id="ageTitle">Are you <em>18</em> or older?</h2>
@@ -88,7 +87,7 @@
 <!-- NAV -->
 <header class="nav" id="nav">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="navGoo" x="-20%" y="-90%" width="140%" height="280%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation="6.5" result="b"/><feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10"/></filter></svg>
-  <a class="nav__logo" href="#top" aria-label="1659 South Africa, home"><img src="assets/img/logo-white-360.png" width="360" height="360" alt="1659 South Africa"></a>
+  <a class="nav__logo" href="#top" aria-label="1659 South Africa, home"><img src="assets/img/logo-white-360.webp" width="360" height="360" alt="1659 South Africa"></a>
   <nav class="nav__links" aria-label="Main">
     <a href="#winetime">Your wine time</a>
     <a href="#wines">The wines</a>
@@ -108,11 +107,11 @@
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero__img"><div class="hero__desk" role="img" aria-label="Four 1659 wines in arched scenes from midday to late night, with the gold Jan van Riebeeck figure in the middle"><style>.hd__bg{background-image:url(assets/img/hero.webp)}.hd__man{background-image:url(assets/img/goldman.png)}</style><i class="hd__t hd__t--1 hd__live" style="--x:5" data-from="top"><b class="hd__ring"></b><b class="hd__ph" style="background-image:url(assets/img/occ-sauvignon.jpg)"></b><img class="hd__bot" src="assets/img/sauvignon.webp" alt=""><span class="hd__time">12:30 · Midday</span></i><i class="hd__t hd__t--2 hd__live hd__live--bg" style="--x:425" data-from="bottom"><b class="hd__bg"></b><span class="hd__time">17:30 · Golden hour</span></i><i class="hd__t hd__t--3 hd__live hd__live--bg" style="--x:1165" data-from="top"><b class="hd__bg"></b><span class="hd__time">20:00 · Evening</span></i><i class="hd__t hd__t--4 hd__live hd__live--bg" style="--x:1585" data-from="bottom"><b class="hd__bg"></b><span class="hd__time">22:30 · Late night</span></i><i class="hd__man"></i></div></div>
+  <div class="hero__img"><div class="hero__desk" role="img" aria-label="Four 1659 wines in arched scenes from midday to late night, with the gold Jan van Riebeeck figure in the middle"><style>.hd__bg{background-image:url(assets/img/hero.webp)}.hd__man{background-image:url(assets/img/goldman.webp)}</style><i class="hd__t hd__t--1 hd__live" style="--x:5" data-from="top"><b class="hd__ring"></b><b class="hd__ph" style="background-image:url(assets/img/occ-sauvignon.webp)"></b><img class="hd__bot" src="assets/img/sauvignon.webp" alt=""><span class="hd__time">12:30 · Midday</span></i><i class="hd__t hd__t--2 hd__live hd__live--bg" style="--x:425" data-from="bottom"><b class="hd__bg"></b><span class="hd__time">17:30 · Golden hour</span></i><i class="hd__t hd__t--3 hd__live hd__live--bg" style="--x:1165" data-from="top"><b class="hd__bg"></b><span class="hd__time">20:00 · Evening</span></i><i class="hd__t hd__t--4 hd__live hd__live--bg" style="--x:1585" data-from="bottom"><b class="hd__bg"></b><span class="hd__time">22:30 · Late night</span></i><i class="hd__man"></i></div></div>
   <div class="hero__phone" aria-hidden="true">
-    <style>.hp__man{background-image:url(assets/img/goldman.png)}</style>
+    <style>.hp__man{background-image:url(assets/img/goldman.webp)}</style>
     <div class="hp__man"></div>
-    <div class="hp__arches"><div class="hp__a is-on" style="--k:1.127;--pb:.06"><div class="hp__ph" style="background-image:url(assets/img/occ-sauvignon.jpg)"></div><i class="hp__ring"></i><img class="hp__b" src="assets/img/sauvignon.webp" alt=""></div><div class="hp__a" style="--k:1.215;--pb:.128"><div class="hp__ph" style="background-image:url(assets/img/occ-rose.jpg)"></div><i class="hp__ring"></i><img class="hp__b" src="assets/img/rose.webp" alt=""></div><div class="hp__a" style="--k:1.047;--pb:.022"><div class="hp__ph" style="background-image:url(assets/img/occ-classic.jpg)"></div><i class="hp__ring"></i><img class="hp__b" src="assets/img/classic.webp" alt=""></div><div class="hp__a" style="--k:1;--pb:.003"><div class="hp__ph" style="background-image:url(assets/img/occ-couch.jpg)"></div><i class="hp__ring"></i><img class="hp__b" src="assets/img/sweetred.webp" alt=""></div></div>
+    <div class="hp__arches"><div class="hp__a is-on" style="--k:1.127;--pb:.06"><div class="hp__ph" style="background-image:url(assets/img/occ-sauvignon.webp)"></div><i class="hp__ring"></i><img class="hp__b" src="assets/img/sauvignon.webp" alt=""></div><div class="hp__a" style="--k:1.215;--pb:.128"><div class="hp__ph" style="background-image:url(assets/img/occ-rose.webp)"></div><i class="hp__ring"></i><img class="hp__b" src="assets/img/rose.webp" alt=""></div><div class="hp__a" style="--k:1.047;--pb:.022"><div class="hp__ph" style="background-image:url(assets/img/occ-classic.webp)"></div><i class="hp__ring"></i><img class="hp__b" src="assets/img/classic.webp" alt=""></div><div class="hp__a" style="--k:1;--pb:.003"><div class="hp__ph" style="background-image:url(assets/img/occ-couch.webp)"></div><i class="hp__ring"></i><img class="hp__b" src="assets/img/sweetred.webp" alt=""></div></div>
   </div>
   <script>(function(){var a=document.querySelectorAll('.hp__a'),i=0,t,box=document.querySelector('.hero__phone');if(!a.length||!box)return;
   function go(n){a[i].classList.remove('is-on');i=(n+a.length)%a.length;a[i].classList.add('is-on')}
@@ -128,7 +127,7 @@
 <!-- SAUVIGNON BLANC SPLASH (scroll scene in its own frame; assets/js/splash.js feeds it the scroll position) -->
 <section class="splash" id="splash" aria-label="1659 Sauvignon Blanc, the fruit and the pour">
   <div class="splash__pin">
-    <iframe class="splash__frame" id="splashFrame" title="1659 Sauvignon Blanc scroll animation" data-src="assets/scene/sauvignon-blanc.html?embed=1" tabindex="-1"></iframe>
+    <iframe class="splash__frame" id="splashFrame" title="1659 Sauvignon Blanc scroll animation" data-src="assets/scene/sauvignon-blanc.html?embed=1&amp;v=20261211" tabindex="-1"></iframe>
   </div>
 </section>
 
@@ -186,7 +185,7 @@
     </article>
 
     <figure class="igp wt__pair" id="wtOcc">
-      <div class="igp__media"><img id="wtOccImg" src="assets/img/occ-sauvignon.jpg" width="560" height="635" alt="" loading="lazy"></div>
+      <div class="igp__media"><img id="wtOccImg" src="assets/img/occ-sauvignon.webp" width="560" height="635" alt="" loading="lazy"></div>
       <div class="igp__caption">
         <p><b>1659_wines</b> <span id="wtOccTag"></span></p>
       </div>
@@ -253,7 +252,7 @@
 
   <article class="scene scene--bl scene--l" style="--a:#8a9356;--b:#2f3418;--g:128,142,64;--gx:80%;--k:1.127;--pb:.06">
     <h3 class="scene__name "><span>Sauvignon</span> <em>Blanc</em></h3>
-    <img class="scene__bottle" src="assets/img/sauvignon.webp" alt="1659 Sauvignon Blanc bottle">
+    <img class="scene__bottle" src="assets/img/sauvignon.webp" loading="lazy" decoding="async" alt="1659 Sauvignon Blanc bottle">
     <div class="scene__body">
       <div class="scene__copy">
         <p class="scene__strap">Break the<br><em>pairing</em> rules.</p>
@@ -267,7 +266,7 @@
 
   <article class="scene scene--bl scene--r" style="--a:#6e1224;--b:#190709;--g:226,98,18;--gx:82%;--k:1.047;--pb:.022">
     <h3 class="scene__name "><span>Classic</span> <em>Red</em></h3>
-    <img class="scene__bottle" src="assets/img/classic.webp" alt="1659 Classic Red bottle">
+    <img class="scene__bottle" src="assets/img/classic.webp" loading="lazy" decoding="async" alt="1659 Classic Red bottle">
     <div class="scene__body">
       <div class="scene__copy">
         <p class="scene__strap">Stay for<br><em>one more</em> glass.</p>
@@ -281,7 +280,7 @@
 
   <article class="scene scene--br scene--l" style="--a:#c98a90;--b:#4f2230;--g:176,112,88;--gx:22%;--k:1.215;--pb:.128" data-screen="2">
     <h3 class="scene__name scene__name--long"><span>Natural Sweet</span> <em>Rosé</em></h3>
-    <img class="scene__bottle" src="assets/img/rose.webp" alt="1659 Natural Sweet Rosé bottle">
+    <img class="scene__bottle" src="assets/img/rose.webp" loading="lazy" decoding="async" alt="1659 Natural Sweet Rosé bottle">
     <div class="scene__body">
       <div class="scene__copy">
         <p class="scene__strap">Where every<br><em>sunset</em> begins.</p>
@@ -295,7 +294,7 @@
 
   <article class="scene scene--br scene--r" style="--a:#b3182f;--b:#2c070d;--g:214,24,52;--gx:20%;--k:1;--pb:.003" data-screen="2">
     <h3 class="scene__name "><span>Sweet</span> <em>Red</em></h3>
-    <img class="scene__bottle" src="assets/img/sweetred.webp" alt="1659 Sweet Red bottle">
+    <img class="scene__bottle" src="assets/img/sweetred.webp" loading="lazy" decoding="async" alt="1659 Sweet Red bottle">
     <div class="scene__body">
       <div class="scene__copy">
         <p class="scene__strap">Save the best<br>for <em>now.</em></p>
@@ -341,7 +340,7 @@
     <!-- action: paste the 1659 ca-forms address here (https://forms.conversionadvantage.com/f/...). Empty = enquiries open a ready-written email to info@1659.co.za -->
     <form class="form form--ig" id="form" action="" method="POST" novalidate>
     <header class="dm__head">
-      <span class="dm__avatar"><img src="assets/img/logo-white-360.png" width="360" height="360" alt=""></span>
+      <span class="dm__avatar"><img src="assets/img/logo-white-360.webp" width="360" height="360" alt=""></span>
       <div class="dm__who"><b>1659_wines</b><small>Active now</small></div>
       <span class="dm__dots" aria-hidden="true"><i></i><i></i><i></i></span>
     </header>
@@ -371,7 +370,7 @@
 </main>
 
 <footer class="foot">
-  <img src="assets/img/logo-white-360.png" width="360" height="360" alt="1659 South Africa">
+  <img src="assets/img/logo-white-360.webp" width="360" height="360" alt="1659 South Africa">
   <p><a href="mailto:info@1659.co.za">info@1659.co.za</a></p>
   <p class="foot__small">Not for sale to persons under the age of 18. Please enjoy responsibly.</p>
   <p class="foot__small">&copy; 1659 South Africa 2026</p>
@@ -390,7 +389,7 @@
     <h3>Optional cookies</h3>
     <p>We do not currently use analytics or marketing cookies. If we add them in future, they will stay switched off until you agree to them, and this policy and the Cookie Preferences panel will be updated first.</p>
     <h3>Other services</h3>
-    <p>To show the page, your browser fetches our typeface from Google Fonts and our animation code from cdnjs (Cloudflare), which means those services receive your IP address. Links to Instagram and Facebook open those services, which may set their own cookies under their own policies.</p>
+    <p>Our typeface and animation code are served from this site itself, so viewing the page does not send your details to font or code services. Links to Instagram and Facebook open those services, which may set their own cookies under their own policies.</p>
     <h3>Your choices</h3>
     <p>You can change or withdraw your choice at any time using Cookie Preferences in the footer of this website. You can also remove stored data through your browser settings.</p>
     <h3>Contact</h3>
@@ -399,14 +398,14 @@
   </div>
 </dialog>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="assets/js/vendor/gsap.min.js"></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/js/lenis.min.js"></script>
-<script src="assets/js/privacy.js"></script>
-<script src="assets/js/main.js"></script>
-<script src="assets/js/sky.js"></script>
-<script src="assets/js/splash.js"></script>
-<script src="assets/js/slider.js"></script>
-<script src="assets/js/phone-slider.js"></script>
+<script src="assets/js/privacy.js?v=20261211"></script>
+<script src="assets/js/main.js?v=20261211"></script>
+<script src="assets/js/sky.js?v=20261211"></script>
+<script src="assets/js/splash.js?v=20261211"></script>
+<script src="assets/js/slider.js?v=20261211"></script>
+<script src="assets/js/phone-slider.js?v=20261211"></script>
 </body>
 </html>

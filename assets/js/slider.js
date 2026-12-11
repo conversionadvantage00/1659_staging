@@ -25,25 +25,25 @@
       name: 'Sauvignon Blanc', short: 'Sauvignon Blanc', strap: 'Break the pairing rules.', tint: ['#8a9356', '#2f3418'], img: 'assets/img/sauvignon.webp', glow: '#B9C77A',
       occTag: 'Lunch with the fun ones', pairTag: 'Pick one. Or both.',
       style: 'Medium-bodied and fruit-driven, 12.75% alc', notes: 'Tropical fruit with a hint of lime, zesty and lingering', pair: 'Shellfish, sushi, a fresh green salad', award: 'Double Gold, 91 pts. Just saying.',
-      occImg: 'assets/img/occ-sauvignon.jpg', occPos: '50% 30%', occAlt: 'Friends raising glasses of white wine at an outdoor lunch under the trees.',
+      occImg: 'assets/img/occ-sauvignon.webp', occPos: '50% 30%', occAlt: 'Friends raising glasses of white wine at an outdoor lunch under the trees.',
       pairImg: 'assets/img/pair-sauvignon.webp', pairL: 'rgb(50,47,34)', pairR: 'rgb(24,21,15)', pairAlt: 'This or that: sushi or shellfish. Both pair with 1659 Sauvignon Blanc.' },
     { m: 1019, line: 'Best enjoyed at golden hour.', sub: 'For those special golden moments with friends.',
       name: 'Natural Sweet Rosé', short: 'Sweet Rosé', strap: 'Where every sunset begins.', tint: ['#c98a90', '#4f2230'], img: 'assets/img/rose.webp', glow: '#D9A3A0',
       occTag: 'Sunset. Glasses up.', pairTag: "Pick one. We won't tell.",
       style: 'Fruit-driven and easy drinking, 10.28% alc', notes: 'Sweet strawberries and fresh raspberries, soft and sweet to finish', pair: "A light lunch, goat's cheese, grilled fish", award: 'Double Gold, 90 pts. Not bad for a pink.',
-      occImg: 'assets/img/occ-rose.jpg', occPos: '50% 8%', occAlt: 'Friends toasting at sunset in a field of wildflowers, glasses raised.',
+      occImg: 'assets/img/occ-rose.webp', occPos: '50% 8%', occAlt: 'Friends toasting at sunset in a field of wildflowers, glasses raised.',
       pairImg: 'assets/img/pair-rose.webp', pairL: 'rgb(42,17,18)', pairR: 'rgb(24,21,15)', pairAlt: "This or that: grilled fish or goat's cheese. Both pair with 1659 Natural Sweet Rosé." },
     { m: 1140, line: 'We came to play. We stayed for the wine.', sub: "One more round. And we're not talking about the game.",
       name: 'Classic Red', short: 'Classic Red', strap: 'Stay for one more glass.', tint: ['#6e1224', '#190709'], img: 'assets/img/classic.webp', glow: '#8E0B25',
       occTag: 'Friendly game night (allegedly)', pairTag: 'Pick a side.',
       style: 'Medium-bodied and fruit-driven, 13.41% alc', notes: 'Deep, ripe dark fruit with spice and vanilla, violets and berries', pair: 'Filet mignon, and any dinner party', award: 'Double Gold, 94 pts. Top of the class.',
-      occImg: 'assets/img/occ-classic.jpg', occPos: '50% 57%', occAlt: 'Friends laughing over a board game and red wine by lamplight.',
+      occImg: 'assets/img/occ-classic.webp', occPos: '50% 57%', occAlt: 'Friends laughing over a board game and red wine by lamplight.',
       pairImg: 'assets/img/pair-filet-shellfish.webp', pairL: 'rgb(39,16,17)', pairR: 'rgb(24,21,15)', pairAlt: 'This or that: filet mignon or shellfish. Both pair with 1659 Classic Red.' },
     { m: 1290, line: 'Made for dinner parties that run a little late.', sub: "Dinner ended an hour ago. Nobody's moved.",
       name: 'Sweet Red', short: 'Sweet Red', strap: 'Make the moment your own.', tint: ['#b3182f', '#2c070d'], img: 'assets/img/sweetred.webp', glow: '#BA0C2F',
       occTag: 'Blankets. Snacks. No plans.', pairTag: 'Tough call.',
       style: 'Medium-bodied and fruit-driven, 13.41% alc', notes: 'Violets and berries, fruit pastille, raspberry, plums, delicate spice', pair: 'Lamb chops, burgers, and any dinner party', award: '',
-      occImg: 'assets/img/occ-couch.jpg', occPos: '50% 38%', occAlt: 'Friends relaxing under blankets on a couch late at night, wine on the coffee table.',
+      occImg: 'assets/img/occ-couch.webp', occPos: '50% 38%', occAlt: 'Friends relaxing under blankets on a couch late at night, wine on the coffee table.',
       pairImg: 'assets/img/pair-lamb-burgers.webp', pairL: 'rgb(39,16,17)', pairR: 'rgb(24,21,15)', pairAlt: 'This or that: lamb chops or burgers. Both pair with 1659 Sweet Red.' }
   ];
   // three cards per wine: the info post, the occasion photo, the pairing card
@@ -174,7 +174,7 @@
   const pHeart = $('#wtPheart');
   const syncHeart = () => pHeart.classList.toggle('is-liked', shown.classList.contains('is-liked'));
   faces.forEach(f => {
-    f.insertAdjacentHTML('afterbegin', '<div class="igp__head"><span class="igp__ring"><img src="assets/img/logo-white-360.png" alt=""></span><span class="igp__user">1659_wines</span><span class="igp__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>');
+    f.insertAdjacentHTML('afterbegin', '<div class="igp__head"><span class="igp__ring"><img src="assets/img/logo-white-360.webp" alt=""></span><span class="igp__user">1659_wines</span><span class="igp__dots" aria-hidden="true"><i></i><i></i><i></i></span></div>');
     $('.igp__media', f).insertAdjacentHTML('afterend',
       '<div class="igp__actions"><button class="igp__heart" type="button" aria-label="Like">' + IC.heart + '</button><button type="button" aria-label="Comment" tabindex="-1">' + IC.comment +
       '</button><button type="button" aria-label="Repost" tabindex="-1">' + IC.repost + '</button><button type="button" aria-label="Share" tabindex="-1">' + IC.share +
