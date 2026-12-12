@@ -907,3 +907,26 @@ h1,h2,h3,.hero__line--big,.scene__name,.igp__tile h3,.age__title,.ck__title,.pol
 /* desktop: the card sits a little lower, closer to the "Wine time" heading. Moved with translate so the slider stays the same height
    and the timeline stays on screen (lining it up fully with the heading pushed the timeline off the bottom at 900px tall). */
 @media (min-width:900px){.mC .wt__cardcol{translate:0 clamp(16px,3.5vh,44px)}}
+
+/* ===================== LIFESTYLE BANNER (2026-12-12) =====================
+   "Sometimes it is the occasion." now sits on a full-width picnic photo instead of plain black, so the page feels less flat.
+   The section keeps its spacing from the SECTION SPACING block; only the inside changed. */
+.statement--banner{display:block;padding-left:0;padding-right:0;text-align:left}
+.banner{position:relative;margin:0;width:100%;overflow:hidden;height:clamp(420px,calc(100vw * 858 / 2000),82svh);background:#1a1a14}
+.banner__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%;display:block}
+/* soft shade behind the words (bottom left) and a light fade at the top and bottom so the photo meets the black page gently */
+.banner::after{content:"";position:absolute;inset:0;pointer-events:none;background:
+  radial-gradient(ellipse 60% 55% at 12% 88%,rgba(0,0,0,.55),rgba(0,0,0,0) 70%),
+  linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.35))}
+.banner__line{position:absolute;z-index:1;left:var(--pad);bottom:clamp(36px,9%,96px);right:var(--pad);display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);
+  font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(28px,3.6vw,60px);line-height:1.1;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.banner__line em{font-style:italic;color:inherit}
+.banner__rule{flex:0 0 clamp(48px,6vw,96px);height:2px;background:#DCC58E;box-shadow:0 1px 8px rgba(0,0,0,.55)}
+@media (max-width:899px){
+  /* phones: a taller crop centred on the bottle and the friends, words over the bottom */
+  .banner{height:min(125vw,78svh)}
+  .banner__img{object-position:48% 50%}
+  .banner::after{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 50%,rgba(0,0,0,.6))}
+  .banner__line{bottom:28px;font-size:clamp(26px,7.4vw,36px);flex-wrap:wrap;row-gap:14px}
+  .banner__rule{flex-basis:56px}
+}
