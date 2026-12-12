@@ -898,3 +898,12 @@ h1,h2,h3,.hero__line--big,.scene__name,.igp__tile h3,.age__title,.ck__title,.pol
   .buy__btns .btn{flex:1 1 100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){.story__bottle,.buy__empty span{animation:none}}
+
+/* ===================== SLIDER CARD TRIM (2026-12-12) =====================
+   "The deal", "Tastes like" and "Eat it with" came off the Instagram-style card (they repeat the wine panels).
+   The card and the photo card it flips with are shorter by those three lines (about 55px at full size), so the pair sits lower and fits the screen. */
+.igp{height:calc(var(--s,1) * 116px + var(--pw) * 1.134)}
+@media (min-width:900px){.igp{height:calc(var(--s,1) * 65px + var(--pw) * .895)}}
+/* desktop: the card sits a little lower, closer to the "Wine time" heading. Moved with translate so the slider stays the same height
+   and the timeline stays on screen (lining it up fully with the heading pushed the timeline off the bottom at 900px tall). */
+@media (min-width:900px){.mC .wt__cardcol{translate:0 clamp(16px,3.5vh,44px)}}

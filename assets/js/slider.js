@@ -250,7 +250,7 @@
   /* ---------- the cards ---------- */
   function fillCard(w) {
     $('#cWine').textContent = w.name; $('#cLine').textContent = w.line; $('#cStrap').textContent = w.strap; $('#cSub').textContent = w.sub;
-    $('#cStyle').textContent = w.style; $('#cNotes').textContent = w.notes; $('#cPair').textContent = w.pair;
+    /* style, tasting notes and pairing were taken off the card (2026-12-12): they are already on the wine panels */
     $('#cAward').textContent = w.award; $('#cAwardRow').style.display = w.award ? '' : 'none';
     $('#cTile').style.setProperty('--a', w.tint[0]); $('#cTile').style.setProperty('--b', w.tint[1]);
   }

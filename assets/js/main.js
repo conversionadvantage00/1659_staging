@@ -25,6 +25,7 @@
   };
   $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
     const h = a.getAttribute('href');
+    if (h.charAt(0) !== '#') return;   /* the link was changed after load (the buy card's tasting note becomes a PDF), so let it open normally */
     if (h.length < 2) { e.preventDefault(); return; }
     e.preventDefault(); closeMenu(); goTo(h);
   }));
