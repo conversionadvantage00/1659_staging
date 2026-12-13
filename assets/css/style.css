@@ -921,12 +921,11 @@ h1,h2,h3,.hero__line--big,.scene__name,.igp__tile h3,.age__title,.ck__title,.pol
 .banner__line{position:absolute;z-index:1;left:var(--pad);bottom:clamp(36px,9%,96px);right:var(--pad);display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);
   font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(28px,3.6vw,60px);line-height:1.1;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .banner__line em{font-style:italic;color:inherit}
-.banner__rule{flex:0 0 clamp(48px,6vw,96px);height:2px;background:#DCC58E;box-shadow:0 1px 8px rgba(0,0,0,.55)}
+/* the short gold line after the words was removed (2026-12-12) */
 @media (max-width:899px){
   /* phones: a taller crop centred on the bottle and the friends, words over the bottom */
   .banner{height:min(125vw,78svh)}
   .banner__img{object-position:48% 50%}
   .banner::after{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 50%,rgba(0,0,0,.6))}
   .banner__line{bottom:28px;font-size:clamp(26px,7.4vw,36px);flex-wrap:wrap;row-gap:14px}
-  .banner__rule{flex-basis:56px}
 }
