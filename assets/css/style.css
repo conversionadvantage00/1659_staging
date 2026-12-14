@@ -908,24 +908,64 @@ h1,h2,h3,.hero__line--big,.scene__name,.igp__tile h3,.age__title,.ck__title,.pol
    and the timeline stays on screen (lining it up fully with the heading pushed the timeline off the bottom at 900px tall). */
 @media (min-width:900px){.mC .wt__cardcol{translate:0 clamp(16px,3.5vh,44px)}}
 
-/* ===================== LIFESTYLE BANNER (2026-12-12) =====================
-   "Sometimes it is the occasion." now sits on a full-width picnic photo instead of plain black, so the page feels less flat.
-   The section keeps its spacing from the SECTION SPACING block; only the inside changed. */
-.statement--banner{display:block;padding-left:0;padding-right:0;text-align:left}
-.banner{position:relative;margin:0;width:100%;overflow:hidden;height:clamp(420px,calc(100vw * 858 / 2000),82svh);background:#1a1a14}
-.banner__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 50%;display:block}
-/* soft shade behind the words (bottom left) and a light fade at the top and bottom so the photo meets the black page gently */
-.banner::after{content:"";position:absolute;inset:0;pointer-events:none;background:
-  radial-gradient(ellipse 60% 55% at 12% 88%,rgba(0,0,0,.55),rgba(0,0,0,0) 70%),
-  linear-gradient(rgba(0,0,0,.18),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 72%,rgba(0,0,0,.35))}
-.banner__line{position:absolute;z-index:1;left:var(--pad);bottom:clamp(36px,9%,96px);right:var(--pad);display:flex;align-items:center;gap:clamp(16px,2.4vw,36px);
-  font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(28px,3.6vw,60px);line-height:1.1;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
-.banner__line em{font-style:italic;color:inherit}
-/* the short gold line after the words was removed (2026-12-12) */
-@media (max-width:899px){
-  /* phones: a taller crop centred on the bottle and the friends, words over the bottom */
-  .banner{height:min(125vw,78svh)}
-  .banner__img{object-position:48% 50%}
-  .banner::after{background:linear-gradient(rgba(0,0,0,.15),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 50%,rgba(0,0,0,.6))}
-  .banner__line{bottom:28px;font-size:clamp(26px,7.4vw,36px);flex-wrap:wrap;row-gap:14px}
+/* ===================== GOLD ACCENTS AND WIDER FORM (2026-12-13) =====================
+   The italic word in the big lines ("No rush." in the hero, "is" in "Sometimes it is the occasion.") was grey.
+   Every other heading pairs white with gold, so these are gold too. */
+.hero__line--big em{color:var(--gold-text)}
+
+/* the time labels under the four hero arches (12:30 Midday and so on) were removed from index.html */
+
+/* enquiry form: on desktop it was a 500px phone-width card in a lot of empty black.
+   It is now a wide DM card: two fields per row, roomier padding, a taller message box and the send button on the right. */
+@media (min-width:900px){
+  .form--ig{width:min(100%,980px)}
+  .form--ig .dm__head{padding:18px 28px}
+  .form--ig .dm__thread{padding:28px 28px 12px}
+  .form--ig .dm__bubble{max-width:62%;font-size:15.5px}
+  .form--ig .dm__fields{gap:18px;padding:14px 28px 6px}
+  .form--ig .form__row{grid-template-columns:1fr 1fr;gap:18px}
+  .form--ig textarea{min-height:140px}
+  .form--ig .dm__send{justify-self:end;width:auto;min-width:260px;margin:6px 0 24px}
+  .form--ig .form__thanks{margin:6px 28px 26px}
 }
+
+/* ===================== FRUIT POP-UP (2026-12-13) =====================
+   "It starts with the fruit" (the Sauvignon Blanc scroll scene) no longer sits in the middle of the page.
+   It opens full screen from "Taste the fruit" on the Sauvignon Blanc panel and from the Sauvignon Blanc hero arch (assets/js/fruit.js).
+   The pop-up has its own scroll: about six screens tall, with the scene held on screen while you scroll through it. */
+.fx{position:fixed;inset:0;z-index:9000;background:#050705;opacity:0;transition:opacity .45s ease}
+.fx[hidden]{display:none}
+.fx.is-on{opacity:1}
+.fx-open,.fx-open body{overflow:hidden}
+.fx__scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.fx__scroll::-webkit-scrollbar{display:none}
+.fx__track{position:relative;height:620svh}
+.fx--still .fx__track{height:100svh}
+.fx__pin{position:sticky;top:0;height:100svh;overflow:hidden}
+.fx__frame{display:block;width:100%;height:100%;border:0;background:#050705;pointer-events:none;opacity:0;transition:opacity .6s ease}
+.fx.is-ready .fx__frame{opacity:1}
+/* the scene's own buttons only take the mouse on the closing frame, so scrolling and swiping always reach the pop-up */
+.fx.is-ready.is-end .fx__frame{pointer-events:auto}
+.fx__wait{position:absolute;inset:0;display:grid;place-items:center;margin:0;font-style:italic;color:var(--gold-text);font-size:20px;transition:opacity .4s}
+.fx.is-ready .fx__wait{opacity:0;pointer-events:none}
+.fx__close{position:absolute;top:clamp(14px,2.4vw,28px);right:clamp(14px,2.4vw,28px);z-index:3;width:52px;height:52px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.35);background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);cursor:pointer;transition:background .3s,border-color .3s,transform .3s}
+.fx__close span,.fx__close span::after{position:absolute;left:50%;top:50%;width:20px;height:1.5px;background:#fff;content:"";translate:-50% -50%;rotate:45deg}
+.fx__close span::after{rotate:90deg}
+.fx__close:hover{background:var(--red);border-color:var(--red);transform:rotate(90deg)}
+/* no scroll cue of our own: the scene shows "Scroll to begin" itself */
+
+/* "Taste the fruit" on the Sauvignon Blanc panel: sits under the tasting note button, lime to match the scene */
+.btn--fx{display:block;width:100%;margin-top:12px;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#10140a;background:#C9E265;border-color:#C9E265;padding:14px 20px;text-align:center;white-space:nowrap}
+.btn--fx span{margin-left:8px}
+.btn--fx:hover{background:#fff;border-color:#fff}
+@media (min-width:900px){.btn--fx{font-size:clamp(13px,.95vw,16px);padding:clamp(15px,1.2vw,20px) clamp(22px,1.6vw,30px)}}
+
+/* the Sauvignon Blanc arch in the desktop hero opens it too: a soft lime ring and a label on hover */
+.hd__open{position:absolute;left:calc(5/2000*100%);top:calc(95/1028*100%);width:calc(410/2000*100%);aspect-ratio:410/840;z-index:6;
+  padding:0;border:0;background:none;cursor:pointer;border-radius:999px 999px 0 0;display:grid;align-items:end;justify-items:center}
+.hd__open span{margin-bottom:8%;padding:10px 18px;border-radius:999px;background:#C9E265;color:#10140a;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  white-space:nowrap;opacity:0;translate:0 10px;transition:opacity .35s,translate .35s}
+.hd__open:hover span,.hd__open:focus-visible span{opacity:1;translate:0 0}
+.hd__open:focus-visible{outline:2px solid #C9E265;outline-offset:4px}
+@media (max-width:899px){.hd__open{display:none}}

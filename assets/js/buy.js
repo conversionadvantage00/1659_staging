@@ -14,7 +14,7 @@
   };
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $=function(id){return document.getElementById(id)};
-  var stageBottle=$('buyBottle'),card=$('buyCard'),floor=stageBottle.parentNode,busy=false,current=null;
+  var stageBottle=$('buyBottle'),card=$('buyCard'),floor=stageBottle.parentNode,busy=false,current='sb';   /* Sauvignon Blanc is already on the stage when the page loads (set in index.html), so the section is never an empty black stage */
   var lines=['Good choice.','Excellent taste.','Ooh, that one.','Lovely pick.'];
   var HEART='<svg viewBox="0 0 24 24" width="100%" height="100%" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.2C.3 8.6 2.1 4.5 6 4.5c2.3 0 3.6 1.3 4.5 2.6l1.5 1.9 1.5-1.9c.9-1.3 2.2-2.6 4.5-2.6 3.9 0 5.7 4.1 4 7.3C19.5 16.4 12 21 12 21z"/></svg>';
 

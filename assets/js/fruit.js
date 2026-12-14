@@ -1,0 +1,86 @@
+/* "It starts with the fruit": the Sauvignon Blanc scroll scene, now a full-screen pop-up (2026-12-13).
+   It used to sit in the middle of the page and took about six screens of scrolling. Now it opens from the
+   "Taste the fruit" button on the Sauvignon Blanc panel and from the Sauvignon Blanc arch in the hero.
+   The scene loads only the first time someone opens it. Inside the pop-up you scroll through the story as before;
+   the close button or Esc puts you back where you were. Replaces splash.js. */
+(function () {
+  'use strict';
+  var fx = document.getElementById('fx'), scroller = document.getElementById('fxScroll'), frame = document.getElementById('fxFrame');
+  if (!fx || !scroller || !frame) return;
+  var openers = document.querySelectorAll('[data-fx]');
+  var closeBtn = document.getElementById('fxClose'), track = fx.querySelector('.fx__track');
+  var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var HOLD = 0.88;   /* the story finishes at 88% of the scroll; the last stretch holds the closing frame so the copy can be read */
+  var ready = false, loaded = false, open = false, raf = 0, lastP = -1, back = null;
+
+  /* no WebGL: the scene cannot run, so the buttons are not offered at all */
+  var glOK = false;
+  try { var c = document.createElement('canvas'); glOK = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
+  if (!glOK) { openers.forEach(function (b) { b.hidden = true; }); return; }
+  if (rm) fx.classList.add('fx--still');
+
+  function progress() {
+    if (rm) return 1;
+    var span = Math.max(1, scroller.scrollHeight - scroller.clientHeight);
+    return Math.min(1, (scroller.scrollTop / span) / HOLD);
+  }
+  function send(vis) {
+    if (!ready) return;
+    var p = progress();
+    frame.contentWindow.postMessage({ p: p, vis: vis }, '*');
+    lastP = p;
+    fx.classList.toggle('is-end', p > 0.97);   /* the scene's own buttons take the mouse only on the closing frame */
+    fx.classList.toggle('is-started', p > 0.02);
+  }
+  function tick() { if (!open) { raf = 0; return; } if (progress() !== lastP) send(true); raf = requestAnimationFrame(tick); }
+
+  function show(e) {
+    if (open) return;
+    if (e) e.preventDefault();
+    open = true; back = document.activeElement;
+    if (!loaded) { loaded = true; frame.src = frame.getAttribute('data-src'); }
+    fx.hidden = false;
+    scroller.scrollTop = 0; lastP = -1;   /* after unhiding: a hidden box ignores scrollTop, so every visit starts at the top */
+    document.documentElement.classList.add('fx-open');
+    if (window.lenis && window.lenis.stop) window.lenis.stop();
+    requestAnimationFrame(function () { fx.classList.add('is-on'); closeBtn.focus({ preventScroll: true }); });
+    send(true);
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function hide(then) {
+    if (!open) return;
+    open = false;
+    fx.classList.remove('is-on');
+    send(false);
+    setTimeout(function () {
+      fx.hidden = true;
+      document.documentElement.classList.remove('fx-open');
+      if (window.lenis && window.lenis.start) window.lenis.start();
+      if (back && back.focus) back.focus({ preventScroll: true });
+      if (typeof then === 'function') then();
+    }, rm ? 0 : 450);
+  }
+
+  openers.forEach(function (b) { b.addEventListener('click', show); });
+  closeBtn.addEventListener('click', function () { hide(); });
+  document.addEventListener('keydown', function (e) {
+    if (!open) return;
+    if (e.key === 'Escape') { e.preventDefault(); hide(); }
+    else if (e.key === 'Tab') { e.preventDefault(); closeBtn.focus(); }   /* keep focus inside the pop-up */
+  });
+
+  window.addEventListener('message', function (e) {
+    if (e.source !== frame.contentWindow || !e.data) return;
+    var d = e.data;
+    if (d.ready) { ready = true; fx.classList.add('is-ready'); lastP = -1; send(open); }
+    else if (d.failed) { hide(); openers.forEach(function (b) { b.hidden = true; }); }
+    else if (d.wheel) { scroller.scrollBy({ top: d.wheel[1] * (d.wheel[2] === 1 ? 16 : d.wheel[2] === 2 ? scroller.clientHeight : 1) }); }
+    else if (d.go) {
+      /* the scene's own buttons ("Find a bottle", "Find your wine time"): close, then go there */
+      hide(function () {
+        var a = document.querySelector('a[href="' + d.go + '"]');
+        if (a) a.click(); else { var el = document.querySelector(d.go); if (el) el.scrollIntoView(); }
+      });
+    }
+  });
+})();
