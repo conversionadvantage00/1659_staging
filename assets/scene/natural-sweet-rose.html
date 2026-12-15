@@ -9,7 +9,7 @@
 <!--
   Asset provenance: bottle pack shot = client-supplied 1659 Natural Sweet Rosé cutout.
   Fruit cut-outs: Pexels photos (Pexels licence, free for commercial use, no credit required):
-  19546183, 32800335, 4032973, 4038803, 1350964, 916019, 11273454, 12407414 (pexels.com/photo/<id>/).
+  19546183, 32800335, 4032973, 4038803, 1350964, 916019, 11273454, 12407414, 32577939 (pexels.com/photo/<id>/).
   The wine itself (vortex sheets, crown splash, droplets), the fruit relief and lighting, smoke and all motion are generated in real time with Three.js.
 -->
 <link rel="stylesheet" href="scene.css?v=20261215b">
@@ -99,14 +99,14 @@
   <span>Enjoy responsibly. Not for sale to persons under the age of 18.</span>
 </footer>
 
-<script>window.REFDATA={"straw_cut_a": "img/straw_cut_a.webp", "straw_cut_b": "img/straw_cut_b.webp", "straw_half_a": "img/straw_half_a.webp", "straw_half_b": "img/straw_half_b.webp", "straw_half_c": "img/straw_half_c.webp", "straw_half_d": "img/straw_half_d.webp", "straw_pair": "img/straw_pair.webp", "straw_top": "img/straw_top.webp", "straw_whole": "img/straw_whole.webp"};</script>
+<script>window.REFDATA={"straw_cut_a": "img/straw_cut_a.webp", "straw_cut_b": "img/straw_cut_b.webp", "straw_half_a": "img/straw_half_a.webp", "straw_half_b": "img/straw_half_b.webp", "straw_half_c": "img/straw_half_c.webp", "straw_half_d": "img/straw_half_d.webp", "straw_pair": "img/straw_pair.webp", "straw_top": "img/straw_top.webp", "straw_whole": "img/straw_whole.webp", "rasp_p1": "img/rasp_p1.webp", "rasp_p2": "img/rasp_p2.webp", "rasp_p3": "img/rasp_p3.webp", "rasp_p4": "img/rasp_p4.webp"};</script>
 <script src="../js/vendor/three.min.js"></script>
 
 <script src="../js/vendor/gsap.min.js"></script>
 <script src="../js/vendor/ScrollTrigger.min.js"></script>
 <script src="../js/vendor/lenis-1.1.13.min.js"></script>
 <script>/* Natural Sweet Rosé: fruit, colours and sizes for the shared scene engine (engine.js) */
-window.WINE={"real": true, "liqTint": [0.97, 0.79, 0.76], "stage": 460037, "bgA": "rgba(58,30,36,0.85)", "bgB": "rgba(28,14,17,0.6)", "bgC": "rgba(7,5,5,0)", "envSide": 16308446, "envBack": 12085882, "hemi": 8409692, "rim": 15764642, "edge": 15905470, "floorBase": [0.02, 0.015, 0.016], "floorPool": [0.34, 0.25, 0.27], "floorHot": [0.22, 0.08, 0.1], "floorRing": [0.85, 0.56, 0.63], "ribbon": 15773884, "dropMat": 15909066, "drop": ["240,205,212", "232,195,203", "244,212,220", "255,240,242", "250,190,205"], "sprRim": [0.98, 0.64, 0.72], "water": 16043220, "smoke": 11770528, "motes": 16175834, "plate": 15907012, "bottlePx": [416, 1637], "sprH": {"straw_whole": 0.62, "straw_top": 0.54, "straw_half_a": 0.6, "straw_half_b": 0.56, "straw_half_c": 0.6, "straw_half_d": 0.54, "straw_cut_a": 0.58, "straw_cut_b": 0.58, "straw_pair": 0.72, "rasp_a": 0.3, "rasp_b": 0.3, "rasp_trio": 0.52, "rasp_pile": 0.7, "rasp_heap": 0.62}, "sprTint": {"straw": {"sat": 1.06}, "rasp": {"sat": 1.1}}, "order": ["straw_half_a", "rasp_a", "straw_whole", "rasp_trio", "straw_pair", "straw_half_b", "rasp_b", "straw_cut_a", "straw_top", "rasp_a", "straw_half_c", "straw_half_d", "rasp_pile", "straw_whole", "rasp_b", "straw_cut_b", "straw_half_a", "rasp_a", "straw_half_b", "rasp_trio", "straw_top", "straw_pair", "rasp_b", "straw_half_c", "rasp_heap", "straw_cut_a", "straw_whole", "rasp_a", "straw_half_d", "rasp_b", "straw_cut_b"]};</script>
-<script src="engine.js?v=20261215c"></script>
+window.WINE={"real": true, "liqTint": [0.97, 0.79, 0.76], "stage": 460037, "bgA": "rgba(58,30,36,0.85)", "bgB": "rgba(28,14,17,0.6)", "bgC": "rgba(7,5,5,0)", "envSide": 16308446, "envBack": 12085882, "hemi": 8409692, "rim": 15764642, "edge": 15905470, "floorBase": [0.02, 0.015, 0.016], "floorPool": [0.34, 0.25, 0.27], "floorHot": [0.22, 0.08, 0.1], "floorRing": [0.85, 0.56, 0.63], "ribbon": 15773884, "dropMat": 15909066, "drop": ["240,205,212", "232,195,203", "244,212,220", "255,240,242", "250,190,205"], "sprRim": [0.98, 0.64, 0.72], "water": 16043220, "smoke": 11770528, "motes": 16175834, "plate": 15907012, "bottlePx": [416, 1637], "sprH": {"straw_whole": 0.62, "straw_top": 0.54, "straw_half_a": 0.6, "straw_half_b": 0.56, "straw_half_c": 0.6, "straw_half_d": 0.54, "straw_cut_a": 0.58, "straw_cut_b": 0.58, "straw_pair": 0.72, "rasp_p1": 0.32, "rasp_p2": 0.3, "rasp_p3": 0.36, "rasp_p4": 0.31}, "sprTint": {"straw": {"sat": 1.06}, "rasp": {"sat": 1.1}}, "relMat": {"rasp": {"depth": 0.75, "nrm": 0.35, "rough": 0.6, "cc": 0.15, "env": 0.1, "sss": 0.45}, "bberry": {"depth": 0.7, "nrm": 0.3, "rough": 0.45, "cc": 0.35, "env": 0.12, "sss": 0.1}, "currant": {"depth": 0.07, "nrm": 0.0, "rough": 0.55, "cc": 0.1, "env": 0.08, "sss": 0.25}}, "relTint": {"rasp_p3": {"mul": [0.92, 0.6, 0.68]}}, "order": ["straw_half_a", "rasp_p1", "straw_whole", "rasp_p3", "straw_pair", "straw_half_b", "rasp_p2", "straw_cut_a", "straw_top", "rasp_p4", "straw_half_c", "straw_half_d", "rasp_p4", "straw_whole", "rasp_p3", "straw_cut_b", "straw_half_a", "rasp_p1", "straw_half_b", "rasp_p3", "straw_top", "straw_pair", "rasp_p2", "straw_half_c", "rasp_p1", "straw_cut_a", "straw_whole", "rasp_p4", "straw_half_d", "rasp_p3", "straw_cut_b"]};</script>
+<script src="engine.js?v=20261215e"></script>
 </body>
 </html>

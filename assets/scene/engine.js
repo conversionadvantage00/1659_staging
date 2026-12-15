@@ -805,7 +805,7 @@ function reliefOf(name){
   var tA=new THREE.CanvasTexture(cv);tA.encoding=THREE.sRGBEncoding;tA.anisotropy=8;
   var tN=new THREE.CanvasTexture(nc);tN.anisotropy=8;
   var isR=/rasp/.test(name),RM=K('relMat',{}),rmk=Object.keys(RM).filter(function(k){return name.indexOf(k)>=0;})[0],rm=rmk?RM[rmk]:{};
-  var mat=new THREE.MeshPhysicalMaterial({map:tA,normalMap:tN,normalScale:new THREE.Vector2(isR?0.9:(rm.nrm||0.7),isR?0.9:(rm.nrm||0.7)),roughness:rm.rough!==undefined?rm.rough:(isR?0.5:0.42),metalness:0,
+  var mat=new THREE.MeshPhysicalMaterial({map:tA,normalMap:tN,normalScale:new THREE.Vector2(rm.nrm!==undefined?rm.nrm:(isR?0.9:0.7),rm.nrm!==undefined?rm.nrm:(isR?0.9:0.7)),roughness:rm.rough!==undefined?rm.rough:(isR?0.5:0.42),metalness:0,
     clearcoat:rm.cc!==undefined?rm.cc:(isR?0.35:0.6),clearcoatRoughness:0.16,alphaTest:0.5,alphaToCoverage:true,envMapIntensity:rm.env!==undefined?rm.env:0.85,
     emissive:new THREE.Color().fromArray(K('fruitSSS',[0.1,0.018,0.026])).multiplyScalar(rm.sss!==undefined?rm.sss:1),emissiveMap:tA});
   mat.onBeforeCompile=function(sh){ /* light passing through the thin edges of the flesh (a cheap subsurface glow) */
@@ -825,9 +825,9 @@ function raspParts(){
   mat.onBeforeCompile=function(sh){ /* light glowing through each juicy bead at its edges */
     sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float sssE=1.0-abs(dot(normal,normalize(vViewPosition)));\n totalEmissiveRadiance*=0.3+2.2*sssE*sssE;');
   };
-  var cm=new THREE.MeshStandardMaterial({color:0x0c0103,roughness:1.0,envMapIntensity:0.04}),bk=new THREE.MeshStandardMaterial({color:0x070306,roughness:0.6,envMapIntensity:0.3});
+  var cm=new THREE.MeshStandardMaterial({color:0x3a040e,roughness:0.55,envMapIntensity:0.12}),bk=new THREE.MeshStandardMaterial({color:0x070306,roughness:0.6,envMapIntensity:0.3});
   var pts=[],N=150,ga=Math.PI*(3-Math.sqrt(5));
-  var prof=function(t){return 0.47*Math.pow(Math.sin(Math.PI*(0.1+0.86*t)),0.62);};
+  var prof=function(t){return 0.47*Math.pow(Math.sin(Math.PI*(0.035+0.925*t)),0.62);};   /* a small stalk hole, not a wide open base */
   var AT=[0],K0=200;for(var j=1;j<=K0;j++){var ta=0.05+0.95*(j-0.5)/K0;AT.push(AT[j-1]+prof(ta));}   /* beads spread by surface area, so the fat middle is as full as the ends */
   for(var i=0;i<N;i++){
     var u=(i+0.5)/N*AT[K0],j2=1;while(j2<K0&&AT[j2]<u)j2++;var t=0.05+0.95*(j2-1+(u-AT[j2-1])/(AT[j2]-AT[j2-1]))/K0;   /* base (hollow end) to tip */
@@ -836,6 +836,7 @@ function raspParts(){
     var jr=Math.sin(i*12.9898)*43758.5453;jr-=Math.floor(jr);var jr2=Math.sin(i*78.233)*12345.678;jr2-=Math.floor(jr2);
     pts.push({p:new THREE.Vector3(Math.cos(a+(jr-0.5)*0.12)*r,y+(jr2-0.5)*0.025,Math.sin(a+(jr-0.5)*0.12)*r).addScaledVector(n,-0.012+jr*0.02),n:n,s:0.088*(0.86+0.3*jr2)*(t>0.9?0.85:1),e:0.85+0.3*jr});
   }
+  for(i=0;i<7;i++){var ca=i/7*TAU+0.3,cr=i<6?0.085:0;pts.push({p:new THREE.Vector3(Math.cos(ca)*cr,-0.47,Math.sin(ca)*cr),n:new THREE.Vector3(Math.cos(ca)*cr*3,-1,Math.sin(ca)*cr*3).normalize(),s:0.07,e:0.9});}   /* beads closing the base */
   var bmat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.4,metalness:0,clearcoat:1.0,clearcoatRoughness:0.02,envMapIntensity:0.3,emissive:new THREE.Color(0x020001)});
   return RASP={dg:dg,core:core,mat:mat,cm:cm,bk:bk,bmat:bmat,pts:pts};
 }
@@ -857,23 +858,8 @@ function makeRaspberry(name,rr){
     b.rotation.set(rr()*TAU,rr()*TAU,rr()*TAU);g.add(b);}
   g.userData={berry:true,worldH:n===1?H:H*1.1,worldW:n===1?H*0.8:H*1.1};return g;
 }
-/* red currants are built too: a sprig of glossy, slightly see-through beads on a thin stem */
-var CUR=null;
-function makeCurrant(name,rr){
-  if(!CUR){var bm=new THREE.MeshPhysicalMaterial({color:0x6e030b,roughness:0.18,metalness:0,clearcoat:1.0,clearcoatRoughness:0.02,envMapIntensity:0.28,emissive:new THREE.Color(0x6a0410)});
-    bm.onBeforeCompile=function(sh){sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float sssE=1.0-abs(dot(normal,normalize(vViewPosition)));\n totalEmissiveRadiance*=0.25+2.4*sssE*sssE;');};   /* light glowing through the rim of each bead */
-    CUR={ball:new THREE.SphereGeometry(1,20,14),bm:bm,sm:new THREE.MeshStandardMaterial({color:0x5a6a2a,roughness:0.7,envMapIntensity:0.3})};}
-  var H=SPR_H[name]*(0.92+rr()*0.16),g=new THREE.Group(),n=9+Math.floor(rr()*5),bend=(rr()-0.5)*0.5;
-  var pts=[];for(var i=0;i<=8;i++){var t=i/8;pts.push(new THREE.Vector3(Math.sin(t*1.4)*H*0.12*(1+bend),H*(0.5-t),Math.sin(t*2.2)*H*0.05));}
-  var cv=new THREE.CatmullRomCurve3(pts);g.add(new THREE.Mesh(new THREE.TubeGeometry(cv,24,H*0.008,5,false),CUR.sm));
-  for(i=0;i<n;i++){var t=0.12+0.86*i/(n-1),p=cv.getPoint(t),side=(i%2?1:-1),r=H*0.075*(1.05-0.35*t)*(0.9+rr()*0.2);
-    var off=new THREE.Vector3(side*(r*1.15),-r*0.4,(rr()-0.5)*r*1.2),b=new THREE.Mesh(CUR.ball,CUR.bm);b.position.copy(p).add(off);b.scale.setScalar(r);g.add(b);
-    var st=new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(p,b.position.clone().addScaledVector(off,-0.6)),2,H*0.004,4,false),CUR.sm);g.add(st);}
-  g.userData={berry:true,worldH:H,worldW:H*0.45};return g;
-}
 function makeRelief(name,rr){
-  if(/currant/.test(name))return makeCurrant(name,rr);
-  if(/rasp|bberry/.test(name)||!REFI[name]||!REFI[name].width)return makeRaspberry(name,rr);
+  if(!REFI[name]||!REFI[name].width)return makeRaspberry(name,rr);   /* berries come from photos now; a berry is only built in 3D if its photo is missing */
   var rf=reliefOf(name),H=SPR_H[name]*(0.92+rr()*0.16),W=H*rf.asp,g=new THREE.Group(),fl=rr()<0.5?-1:1;
   var a=new THREE.Mesh(rf.front,rf.mat),b=new THREE.Mesh(rf.back,rf.matB||rf.mat);
   [a,b].forEach(function(m){m.scale.set(H*fl,H,H);g.add(m);});
@@ -908,7 +894,7 @@ function loadModels(){
 function makeFruit(type){
   if(type==='orange3d')return makeModelFruit('orange');
   var g=new THREE.Group(); fruitSeed++;
-  if(SPR_H[type]){return REAL?makeRelief(type,rng(fruitSeed*29)):makeSprite(type,rng(fruitSeed*29));}
+  if(SPR_H[type]){return REAL&&K('reliefFruit',true)?makeRelief(type,rng(fruitSeed*29)):makeSprite(type,rng(fruitSeed*29));}
   if(type==='slice'){
     g.add(new THREE.Mesh(sliceTop,limeFlesh));g.add(new THREE.Mesh(sliceBot,limeFlesh));g.add(new THREE.Mesh(sliceSide,rindSideMat));
     addJuice(g,9,SR,function(q){return SH/2+0.007*(1-q*q);},fruitSeed*31);
