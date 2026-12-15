@@ -1,4 +1,6 @@
-/* "It starts with the fruit": the Sauvignon Blanc scroll scene, now a full-screen pop-up (2026-12-13).
+/* "It starts with the fruit": the wine scroll scenes, in a full-screen pop-up (2026-12-13).
+   2026-12-15: each [data-fx] button names its wine (data-fx="natural-sweet-rose"); an empty one means Sauvignon Blanc.
+   The pop-up loads that wine's scene, and swaps it when a different wine is opened.
    It used to sit in the middle of the page and took about six screens of scrolling. Now it opens from the
    "Taste the fruit" button on the Sauvignon Blanc panel and from the Sauvignon Blanc arch in the hero.
    The scene loads only the first time someone opens it. Inside the pop-up you scroll through the story as before;
@@ -11,7 +13,11 @@
   var closeBtn = document.getElementById('fxClose'), track = fx.querySelector('.fx__track');
   var rm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HOLD = 0.88;   /* the story finishes at 88% of the scroll; the last stretch holds the closing frame so the copy can be read */
-  var ready = false, loaded = false, open = false, raf = 0, lastP = -1, back = null;
+  var ready = false, loaded = '', open = false, raf = 0, lastP = -1, back = null;
+  var WINES = {
+    'sauvignon-blanc': { src: 'assets/scene/sauvignon-blanc.html?embed=1&v=20261215', name: 'Sauvignon Blanc' },
+    'natural-sweet-rose': { src: 'assets/scene/natural-sweet-rose.html?embed=1&v=20261215', name: 'Natural Sweet Rosé' }
+  };
 
   /* no WebGL: the scene cannot run, so the buttons are not offered at all */
   var glOK = false;
@@ -38,7 +44,13 @@
     if (open) return;
     if (e) e.preventDefault();
     open = true; back = document.activeElement;
-    if (!loaded) { loaded = true; frame.src = frame.getAttribute('data-src'); }
+    var key = (this && this.getAttribute && this.getAttribute('data-fx')) || 'sauvignon-blanc', w = WINES[key] || WINES['sauvignon-blanc'];
+    if (loaded !== w.src) {
+      loaded = w.src; ready = false; fx.classList.remove('is-ready', 'is-end', 'is-started');
+      frame.src = w.src;
+      frame.title = '1659 ' + w.name + ' scroll animation';
+      fx.setAttribute('aria-label', '1659 ' + w.name + ': it starts with the fruit');
+    }
     fx.hidden = false;
     scroller.scrollTop = 0; lastP = -1;   /* after unhiding: a hidden box ignores scrollTop, so every visit starts at the top */
     document.documentElement.classList.add('fx-open');
