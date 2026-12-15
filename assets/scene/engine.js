@@ -218,9 +218,10 @@ NOISE,
 ' vec3 cBl=(texture2D(map,uv+vec2(uTexel.x*1.2,0.0)).rgb+texture2D(map,uv-vec2(uTexel.x*1.2,0.0)).rgb+texture2D(map,uv+vec2(0.0,uTexel.y*1.2)).rgb+texture2D(map,uv-vec2(0.0,uTexel.y*1.2)).rgb)*0.25;',
 ' col+=(c.rgb-cBl)*0.9*lab;',                                                                 /* crisp print on the label */
 ' float lum0=dot(c.rgb,vec3(0.299,0.587,0.114));',
-' vec3 wine=mix(vec3(lum0),c.rgb,1.25)*vec3(1.03,0.88,0.76);',                                 /* the wine: peach and salmon rather than candy pink */
+' vec3 wine=mix(vec3(lum0),c.rgb,'+K('wineSat',1.25).toFixed(3)+')*'+V3(K('wineTint',[1.03,0.88,0.76]))+';',                                 /* the wine: peach and salmon rather than candy pink */
 ' col=mix(col,wine,glass*0.75);',
-' col=mix(col,col*vec3(0.78,0.55,0.42),glass*smoothstep(0.35,0.95,ax)*0.55);',                 /* more wine to look through at the sides: deeper amber */
+' col=mix(col,col*'+V3(K('wineEdge',[0.78,0.55,0.42]))+',glass*smoothstep(0.35,0.95,ax)*0.55);',
+' col+=glass*'+V3(K('wineGlow',[0,0,0]))+'*pow(nz,1.5)*(0.6+0.4*uSpot)*(1.0-0.6*smoothstep(0.6,0.9,1.0-uv.y));',   /* dark glass: the wine glows ruby where the light passes through */                 /* more wine to look through at the sides: deeper amber */
 ' col*=mix(0.58,1.0,pow(nz,0.5))*mix(0.88,1.0,uSpot);',                                       /* turns away from the light round the sides */
 ' col*=1.0-glass*0.45*smoothstep(0.8,0.94,ax)*(1.0-smoothstep(0.96,0.99,ax));',               /* thick glass: a darker band just inside the edge */
 ' col+=glass*vec3(1.0,0.93,0.9)*0.1*smoothstep(0.955,0.983,ax)*(1.0-smoothstep(0.987,1.0,ax));',
@@ -228,7 +229,7 @@ NOISE,
 ' col+=vec3(1.0,0.97,0.95)*(s1*0.17+s2*0.3)*mix(1.0,0.1,lab)*(1.0-capM)*c.a;',                /* two narrow softbox strips, no milky wash */
 /* screw cap: solid brushed aluminium, keyed from the left */
 ' float cl=lum0,kd=clamp(0.5-0.55*xn+0.35*nz,0.0,1.0);',
-' vec3 alu=vec3(0.74,0.75,0.77)*(0.42+0.58*kd)*(0.82+0.3*cl);',
+' vec3 alu=mix(vec3(0.74,0.75,0.77)*(0.82+0.3*cl),c.rgb*'+K('capGain',1.15).toFixed(3)+','+K('capTex',0).toFixed(3)+')*(0.42+0.58*kd);',   /* silver, or the cap's own printed colour */
 ' alu+=vec3(1.0)*exp(-pow((xn+0.3)/0.16,2.0))*0.22+vec3(1.0)*exp(-pow((xn-0.58)/0.05,2.0))*0.12;',
 ' alu*=0.97+0.03*sin(uv.x*uAsp*1400.0+vn(uv*vec2(4.0,300.0))*3.0);',                          /* fine vertical brushing */
 ' alu*=1.0-0.35*smoothstep(0.72,1.0,ax);',
@@ -247,7 +248,7 @@ NOISE,
 '  float d=length(v),ins=1.0-smoothstep(0.82,1.0,d);',
 '  if(ins<=0.0)continue;',
 '  vec2 off=-v*r/S*vec2(1.0/uAsp,1.0)*0.9;',
-'  vec3 seen=texture2D(map,uv+off).rgb;seen=mix(seen,mix(vec3(dot(seen,vec3(0.299,0.587,0.114))),seen,1.25)*vec3(1.03,0.88,0.76),glass);', /* the view through the drop, flipped */
+'  vec3 seen=texture2D(map,uv+off).rgb;seen=mix(seen,mix(vec3(dot(seen,vec3(0.299,0.587,0.114))),seen,'+K('wineSat',1.25).toFixed(3)+')*'+V3(K('wineTint',[1.03,0.88,0.76]))+',glass);', /* the view through the drop, flipped */
 '  vec3 dc=mix(col,seen*mix(0.58,1.0,pow(nz,0.5)),0.55*glass+0.25*lab);',
 '  dc*=1.0-0.42*smoothstep(0.5,1.0,d)*(0.55+0.45*clamp(dot(v/max(d,0.001),vec2(0.45,-0.9)),0.0,1.0));', /* dark lower rim */
 '  dc+=vec3(1.0,0.92,0.86)*exp(-dot(v-vec2(0.12,-0.48),v-vec2(0.12,-0.48))/0.07)*0.16;',      /* light gathered at the bottom */
@@ -764,7 +765,8 @@ function reliefOf(name){
   for(y=0;y<=GH;y++)for(x=0;x<=GW;x++){var sum=0;for(var oy=-1;oy<=0;oy++)for(var ox=-1;ox<=0;ox++)sum+=at(x+ox,y+oy);var dn=Math.min(sum/4/dmax,1);Hh[y*(GW+1)+x]=1-Math.pow(1-dn,2.6);}   /* rounded, but no cliff at the rim where the photo's edge pixels would stretch */
   var cut=/half|cut/.test(name),depth=0.82*dmax/GH;  /* half-depth in units of the piece's height */
   function sheet(sign){
-    var dz=depth*(cut?(sign>0?0.28:0.85):1);       /* a cut half has a nearly flat cut face and a rounded back */
+    var RMf=K('relMat',{}),rmf=Object.keys(RMf).filter(function(k){return name.indexOf(k)>=0;})[0],fz=rmf&&RMf[rmf].fz!==undefined?RMf[rmf].fz:0.28;
+    var dz=depth*(cut?(sign>0?fz:0.85):1);       /* a cut half has a nearly flat cut face and a rounded back */
     var P=[],UV=[],I=[];
     for(y=0;y<=GH;y++)for(x=0;x<=GW;x++){var bs=sign>0?1:0.955;P.push((x/GW-0.5)*asp*bs,(0.5-y/GH)*bs,sign*Hh[y*(GW+1)+x]*dz);   /* back half tucked inside the front outline: no dark rim peeking out */UV.push(x/GW,1-y/GH);}
     for(y=0;y<GH;y++)for(x=0;x<GW;x++){if(!(at(x,y)||at(x-1,y)||at(x+1,y)||at(x,y-1)||at(x,y+1)))continue;
@@ -777,6 +779,7 @@ function reliefOf(name){
   var bl=mkCanvas(W,H),bg=bl.getContext('2d');bg.imageSmoothingQuality='high';bg.drawImage(sm,0,0,W,H);var bd=bg.getImageData(0,0,W,H).data;
   var em=mkCanvas(Math.max(4,W/7),Math.max(4,H/7)),eg=em.getContext('2d');eg.imageSmoothingQuality='high';eg.drawImage(im,0,0,em.width,em.height);
   var eb=mkCanvas(W,H),ebg=eb.getContext('2d');ebg.imageSmoothingQuality='high';ebg.drawImage(em,0,0,W,H);var ed=ebg.getImageData(0,0,W,H).data;
+  var RT=K('relTint',{}),rtk=Object.keys(RT).filter(function(k){return name.indexOf(k)>=0;})[0],rt=rtk?RT[rtk]:null;   /* optional per-fruit grade, e.g. deeper plum flesh */
   var lumSum=0,lumN=0;for(i=0;i<W*H;i++){if(d[i*4+3]>200){lumSum+=0.299*d[i*4]+0.587*d[i*4+1]+0.114*d[i*4+2];lumN++;}}var mean=lumSum/Math.max(lumN,1);
   var L=new Float32Array(W*H),A0=new Uint8Array(W*H),A1=new Uint8Array(W*H);
   for(i=0;i<W*H;i++)A0[i]=d[i*4+3];
@@ -787,7 +790,9 @@ function reliefOf(name){
     var ew=1-Math.max(0,Math.min(1,(ed[i*4+3]/255-0.55)/0.4));ew=ew*ew*(3-2*ew)*0.8;   /* near the cut edge: take the fruit's own colour from just inside, not the dark matte */
     var eL=0.299*ed[i*4]+0.587*ed[i*4+1]+0.114*ed[i*4+2];if(eL>l){r+=(ed[i*4]-r)*ew;g2+=(ed[i*4+1]-g2)*ew;b+=(ed[i*4+2]-b)*ew;}
     r*=k;g2*=k;b*=k;var l2=0.299*r+0.587*g2+0.114*b;r=l2+(r-l2)*0.97;g2=l2+(g2-l2)*0.97;b=l2+(b-l2)*0.97;
-    d[i*4]=Math.min(255,r*0.86);d[i*4+1]=Math.min(255,g2*0.86);d[i*4+2]=Math.min(255,b*0.86);
+    if(rt&&rt.grad){var gl=Math.pow(Math.min(1,(0.299*r+0.587*g2+0.114*b)/(rt.lmax||220)),rt.gam||1),G0=rt.grad[0],G1=rt.grad[1];r=G0[0]+(G1[0]-G0[0])*gl;g2=G0[1]+(G1[1]-G0[1])*gl;b=G0[2]+(G1[2]-G0[2])*gl;}   /* recolour by brightness: keeps the photo's detail, sets the flesh colour */
+    else if(rt){var l3=0.299*r+0.587*g2+0.114*b,sa=rt.sat||1,mu=rt.mul||[1,1,1];r=(l3+(r-l3)*sa)*mu[0];g2=(l3+(g2-l3)*sa)*mu[1];b=(l3+(b-l3)*sa)*mu[2];}
+    d[i*4]=Math.max(0,Math.min(255,r*0.86));d[i*4+1]=Math.max(0,Math.min(255,g2*0.86));d[i*4+2]=Math.max(0,Math.min(255,b*0.86));
     var al=d[i*4+3]/255,ae=Math.max(0,Math.min(1,(al-0.5)/0.3));ae=ae*ae*(3-2*ae);if(l<40&&al<0.9)ae*=Math.max(0,(l-15)/25);d[i*4+3]=ae*255;}  /* firm cut edge: no dark matte fringe */
   cx.putImageData(id,0,0);
   /* 3. fine relief from the photo: seeds, dimples, drupelets */
@@ -799,14 +804,16 @@ function reliefOf(name){
   ng.putImageData(nid,0,0);
   var tA=new THREE.CanvasTexture(cv);tA.encoding=THREE.sRGBEncoding;tA.anisotropy=8;
   var tN=new THREE.CanvasTexture(nc);tN.anisotropy=8;
-  var isR=/rasp/.test(name);
-  var mat=new THREE.MeshPhysicalMaterial({map:tA,normalMap:tN,normalScale:new THREE.Vector2(isR?0.9:0.7,isR?0.9:0.7),roughness:isR?0.5:0.42,metalness:0,
-    clearcoat:isR?0.35:0.6,clearcoatRoughness:0.16,alphaTest:0.5,alphaToCoverage:true,envMapIntensity:0.85,
-    emissive:new THREE.Color().fromArray(K('fruitSSS',[0.1,0.018,0.026])),emissiveMap:tA});
+  var isR=/rasp/.test(name),RM=K('relMat',{}),rmk=Object.keys(RM).filter(function(k){return name.indexOf(k)>=0;})[0],rm=rmk?RM[rmk]:{};
+  var mat=new THREE.MeshPhysicalMaterial({map:tA,normalMap:tN,normalScale:new THREE.Vector2(isR?0.9:(rm.nrm||0.7),isR?0.9:(rm.nrm||0.7)),roughness:rm.rough!==undefined?rm.rough:(isR?0.5:0.42),metalness:0,
+    clearcoat:rm.cc!==undefined?rm.cc:(isR?0.35:0.6),clearcoatRoughness:0.16,alphaTest:0.5,alphaToCoverage:true,envMapIntensity:rm.env!==undefined?rm.env:0.85,
+    emissive:new THREE.Color().fromArray(K('fruitSSS',[0.1,0.018,0.026])).multiplyScalar(rm.sss!==undefined?rm.sss:1),emissiveMap:tA});
   mat.onBeforeCompile=function(sh){ /* light passing through the thin edges of the flesh (a cheap subsurface glow) */
     sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float sssE=1.0-abs(dot(normal,normalize(vViewPosition)));\n totalEmissiveRadiance*=0.35+1.6*sssE*sssE;');
   };
-  return RELIEF[name]={front:sheet(1),back:sheet(-1),mat:mat,asp:asp};
+  var matB=mat;
+  if(rm.back){matB=mat.clone();matB.color.setRGB(rm.back[0],rm.back[1],rm.back[2]);matB.clearcoat=0.8;matB.roughness=0.32;matB.emissive.multiplyScalar(0.3);matB.onBeforeCompile=mat.onBeforeCompile;}   /* the back of a cut half is skin, not more flesh */
+  return RELIEF[name]={front:sheet(1),back:sheet(-1),mat:mat,matB:matB,asp:asp};
 }
 /* raspberries are built, not photographed: each berry is ~90 glossy drupelets packed on a rounded cone, so every bead catches the light on its own */
 var RASP=null;
@@ -818,7 +825,7 @@ function raspParts(){
   mat.onBeforeCompile=function(sh){ /* light glowing through each juicy bead at its edges */
     sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float sssE=1.0-abs(dot(normal,normalize(vViewPosition)));\n totalEmissiveRadiance*=0.3+2.2*sssE*sssE;');
   };
-  var cm=new THREE.MeshStandardMaterial({color:0x2a0309,roughness:0.95,envMapIntensity:0.15});
+  var cm=new THREE.MeshStandardMaterial({color:0x2a0309,roughness:0.95,envMapIntensity:0.15}),bk=new THREE.MeshStandardMaterial({color:0x070306,roughness:0.6,envMapIntensity:0.3});
   var pts=[],N=110,ga=Math.PI*(3-Math.sqrt(5));
   for(var i=0;i<N;i++){
     var t=0.05+0.95*Math.pow((i+0.5)/N,0.85);                 /* base (hollow end) to tip */
@@ -828,27 +835,31 @@ function raspParts(){
     var jr=Math.sin(i*12.9898)*43758.5453;jr-=Math.floor(jr);var jr2=Math.sin(i*78.233)*12345.678;jr2-=Math.floor(jr2);
     pts.push({p:new THREE.Vector3(Math.cos(a+(jr-0.5)*0.12)*r,y+(jr2-0.5)*0.025,Math.sin(a+(jr-0.5)*0.12)*r).addScaledVector(n,-0.012+jr*0.02),n:n,s:0.094*(0.8+0.4*jr2)*(t>0.9?0.82:1),e:0.85+0.3*jr});
   }
-  return RASP={dg:dg,core:core,mat:mat,cm:cm,pts:pts};
+  var bmat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.4,metalness:0,clearcoat:1.0,clearcoatRoughness:0.02,envMapIntensity:0.3,emissive:new THREE.Color(0x020001)});
+  return RASP={dg:dg,core:core,mat:mat,cm:cm,bk:bk,bmat:bmat,pts:pts};
 }
-function makeBerry(size,rr){
+function makeBerry(size,rr,black){
   var P=raspParts(),g=new THREE.Group(),N=P.pts.length;
   var im=new THREE.InstancedMesh(P.dg,P.mat,N);im.frustumCulled=false;var M=new THREE.Matrix4(),Q=new THREE.Quaternion(),S=new THREE.Vector3(),C=new THREE.Color(),Z=new THREE.Vector3(0,0,1);
   for(var i=0;i<N;i++){var d=P.pts[i];Q.setFromUnitVectors(Z,d.n);S.set(d.s,d.s*d.e,d.s*0.9);M.compose(d.p,Q,S);im.setMatrixAt(i,M);
-    var k=rr();C.setRGB(0.17+0.1*k,0.0025+0.004*k,0.013+0.01*k);im.setColorAt(i,C);}   /* crimson beads, each a little different */
-  var core=new THREE.Mesh(P.core,P.cm);core.scale.set(0.43,0.5,0.43);g.add(core);g.add(im);
-  g.scale.setScalar(size);return g;
+    var k=rr();if(black)C.setRGB(0.006+0.006*k,0.0015+0.002*k,0.007+0.007*k);else C.setRGB(0.17+0.1*k,0.0025+0.004*k,0.013+0.01*k);im.setColorAt(i,C);}   /* crimson beads, or near-black ones for a blackberry */
+  if(black)im.material=P.bmat;
+  var core=new THREE.Mesh(P.core,black?P.bk:P.cm);if(black)core.scale.set(0.46,0.53,0.46);else core.scale.set(0.43,0.5,0.43);g.add(core);g.add(im);
+  if(black){im.scale.set(1.06,1.0,1.06);g.scale.set(size,size*1.16,size);}else g.scale.setScalar(size);   /* blackberries: fatter beads, a longer, solid berry */
+  return g;
 }
 function makeRaspberry(name,rr){
   var H=SPR_H[name]*(0.92+rr()*0.16),g=new THREE.Group(),n=/trio/.test(name)?3:/pile/.test(name)?6:/heap/.test(name)?5:1,one=n===1?H*0.95:H*0.5;
-  for(var i=0;i<n;i++){var b=makeBerry(one*(0.9+rr()*0.2),rr);
+  var black=/bberry/.test(name);
+  for(var i=0;i<n;i++){var b=makeBerry(one*(0.9+rr()*0.2),rr,black);
     if(n>1){var a=i/n*TAU+rr()*0.5,rad=one*(n>3?0.62:0.5);b.position.set(Math.cos(a)*rad,(rr()-0.5)*one*0.5,Math.sin(a)*rad);}
     b.rotation.set(rr()*TAU,rr()*TAU,rr()*TAU);g.add(b);}
   g.userData={berry:true,worldH:n===1?H:H*1.1,worldW:n===1?H*0.8:H*1.1};return g;
 }
 function makeRelief(name,rr){
-  if(/rasp/.test(name))return makeRaspberry(name,rr);
+  if(/rasp|bberry/.test(name)||!REFI[name]||!REFI[name].width)return makeRaspberry(name,rr);
   var rf=reliefOf(name),H=SPR_H[name]*(0.92+rr()*0.16),W=H*rf.asp,g=new THREE.Group(),fl=rr()<0.5?-1:1;
-  var a=new THREE.Mesh(rf.front,rf.mat),b=new THREE.Mesh(rf.back,rf.mat);
+  var a=new THREE.Mesh(rf.front,rf.mat),b=new THREE.Mesh(rf.back,rf.matB||rf.mat);
   [a,b].forEach(function(m){m.scale.set(H*fl,H,H);g.add(m);});
   g.userData={sprite:true,real:true,texH:REFI[name].height,worldH:H,worldW:W,flip:fl};return g;
 }

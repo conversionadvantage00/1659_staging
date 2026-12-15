@@ -15,8 +15,9 @@
   var HOLD = 0.88;   /* the story finishes at 88% of the scroll; the last stretch holds the closing frame so the copy can be read */
   var ready = false, loaded = '', open = false, raf = 0, lastP = -1, back = null;
   var WINES = {
-    'sauvignon-blanc': { src: 'assets/scene/sauvignon-blanc.html?embed=1&v=20261215', name: 'Sauvignon Blanc' },
-    'natural-sweet-rose': { src: 'assets/scene/natural-sweet-rose.html?embed=1&v=20261215', name: 'Natural Sweet Rosé' }
+    'sauvignon-blanc': { src: 'assets/scene/sauvignon-blanc.html?embed=1&v=20261215b', name: 'Sauvignon Blanc' },
+    'natural-sweet-rose': { src: 'assets/scene/natural-sweet-rose.html?embed=1&v=20261215b', name: 'Natural Sweet Rosé' },
+    'classic-red': { src: 'assets/scene/classic-red.html?embed=1&v=20261215b', name: 'Classic Red' }
   };
 
   /* no WebGL: the scene cannot run, so the buttons are not offered at all */
