@@ -766,7 +766,7 @@ function reliefOf(name){
   var cut=/half|cut/.test(name),depth=0.82*dmax/GH;  /* half-depth in units of the piece's height */
   function sheet(sign){
     var RMf=K('relMat',{}),rmf=Object.keys(RMf).filter(function(k){return name.indexOf(k)>=0;})[0],fz=rmf&&RMf[rmf].fz!==undefined?RMf[rmf].fz:0.28;
-    var dz=depth*(cut?(sign>0?fz:0.85):1);       /* a cut half has a nearly flat cut face and a rounded back */
+    var dz=depth*(cut?(sign>0?fz:0.85):1)*(rmf&&RMf[rmf].depth!==undefined?RMf[rmf].depth:1);   /* thin things (petals) can be kept thin */       /* a cut half has a nearly flat cut face and a rounded back */
     var P=[],UV=[],I=[];
     for(y=0;y<=GH;y++)for(x=0;x<=GW;x++){var bs=sign>0?1:0.955;P.push((x/GW-0.5)*asp*bs,(0.5-y/GH)*bs,sign*Hh[y*(GW+1)+x]*dz);   /* back half tucked inside the front outline: no dark rim peeking out */UV.push(x/GW,1-y/GH);}
     for(y=0;y<GH;y++)for(x=0;x<GW;x++){if(!(at(x,y)||at(x-1,y)||at(x+1,y)||at(x,y-1)||at(x,y+1)))continue;
@@ -825,15 +825,16 @@ function raspParts(){
   mat.onBeforeCompile=function(sh){ /* light glowing through each juicy bead at its edges */
     sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float sssE=1.0-abs(dot(normal,normalize(vViewPosition)));\n totalEmissiveRadiance*=0.3+2.2*sssE*sssE;');
   };
-  var cm=new THREE.MeshStandardMaterial({color:0x2a0309,roughness:0.95,envMapIntensity:0.15}),bk=new THREE.MeshStandardMaterial({color:0x070306,roughness:0.6,envMapIntensity:0.3});
-  var pts=[],N=110,ga=Math.PI*(3-Math.sqrt(5));
+  var cm=new THREE.MeshStandardMaterial({color:0x0c0103,roughness:1.0,envMapIntensity:0.04}),bk=new THREE.MeshStandardMaterial({color:0x070306,roughness:0.6,envMapIntensity:0.3});
+  var pts=[],N=150,ga=Math.PI*(3-Math.sqrt(5));
+  var prof=function(t){return 0.47*Math.pow(Math.sin(Math.PI*(0.1+0.86*t)),0.62);};
+  var AT=[0],K0=200;for(var j=1;j<=K0;j++){var ta=0.05+0.95*(j-0.5)/K0;AT.push(AT[j-1]+prof(ta));}   /* beads spread by surface area, so the fat middle is as full as the ends */
   for(var i=0;i<N;i++){
-    var t=0.05+0.95*Math.pow((i+0.5)/N,0.85);                 /* base (hollow end) to tip */
-    var prof=function(t){return 0.47*Math.pow(Math.sin(Math.PI*(0.1+0.86*t)),0.62);};
+    var u=(i+0.5)/N*AT[K0],j2=1;while(j2<K0&&AT[j2]<u)j2++;var t=0.05+0.95*(j2-1+(u-AT[j2-1])/(AT[j2]-AT[j2-1]))/K0;   /* base (hollow end) to tip */
     var r=prof(t),y=t*1.0-0.5,a=i*ga;
     var dr=(prof(Math.min(1,t+0.01))-prof(Math.max(0,t-0.01)))/0.02;var n=new THREE.Vector3(Math.cos(a),-dr,Math.sin(a)).normalize();
     var jr=Math.sin(i*12.9898)*43758.5453;jr-=Math.floor(jr);var jr2=Math.sin(i*78.233)*12345.678;jr2-=Math.floor(jr2);
-    pts.push({p:new THREE.Vector3(Math.cos(a+(jr-0.5)*0.12)*r,y+(jr2-0.5)*0.025,Math.sin(a+(jr-0.5)*0.12)*r).addScaledVector(n,-0.012+jr*0.02),n:n,s:0.094*(0.8+0.4*jr2)*(t>0.9?0.82:1),e:0.85+0.3*jr});
+    pts.push({p:new THREE.Vector3(Math.cos(a+(jr-0.5)*0.12)*r,y+(jr2-0.5)*0.025,Math.sin(a+(jr-0.5)*0.12)*r).addScaledVector(n,-0.012+jr*0.02),n:n,s:0.088*(0.86+0.3*jr2)*(t>0.9?0.85:1),e:0.85+0.3*jr});
   }
   var bmat=new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:0.4,metalness:0,clearcoat:1.0,clearcoatRoughness:0.02,envMapIntensity:0.3,emissive:new THREE.Color(0x020001)});
   return RASP={dg:dg,core:core,mat:mat,cm:cm,bk:bk,bmat:bmat,pts:pts};
@@ -856,7 +857,22 @@ function makeRaspberry(name,rr){
     b.rotation.set(rr()*TAU,rr()*TAU,rr()*TAU);g.add(b);}
   g.userData={berry:true,worldH:n===1?H:H*1.1,worldW:n===1?H*0.8:H*1.1};return g;
 }
+/* red currants are built too: a sprig of glossy, slightly see-through beads on a thin stem */
+var CUR=null;
+function makeCurrant(name,rr){
+  if(!CUR){var bm=new THREE.MeshPhysicalMaterial({color:0x6e030b,roughness:0.18,metalness:0,clearcoat:1.0,clearcoatRoughness:0.02,envMapIntensity:0.28,emissive:new THREE.Color(0x6a0410)});
+    bm.onBeforeCompile=function(sh){sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n float sssE=1.0-abs(dot(normal,normalize(vViewPosition)));\n totalEmissiveRadiance*=0.25+2.4*sssE*sssE;');};   /* light glowing through the rim of each bead */
+    CUR={ball:new THREE.SphereGeometry(1,20,14),bm:bm,sm:new THREE.MeshStandardMaterial({color:0x5a6a2a,roughness:0.7,envMapIntensity:0.3})};}
+  var H=SPR_H[name]*(0.92+rr()*0.16),g=new THREE.Group(),n=9+Math.floor(rr()*5),bend=(rr()-0.5)*0.5;
+  var pts=[];for(var i=0;i<=8;i++){var t=i/8;pts.push(new THREE.Vector3(Math.sin(t*1.4)*H*0.12*(1+bend),H*(0.5-t),Math.sin(t*2.2)*H*0.05));}
+  var cv=new THREE.CatmullRomCurve3(pts);g.add(new THREE.Mesh(new THREE.TubeGeometry(cv,24,H*0.008,5,false),CUR.sm));
+  for(i=0;i<n;i++){var t=0.12+0.86*i/(n-1),p=cv.getPoint(t),side=(i%2?1:-1),r=H*0.075*(1.05-0.35*t)*(0.9+rr()*0.2);
+    var off=new THREE.Vector3(side*(r*1.15),-r*0.4,(rr()-0.5)*r*1.2),b=new THREE.Mesh(CUR.ball,CUR.bm);b.position.copy(p).add(off);b.scale.setScalar(r);g.add(b);
+    var st=new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(p,b.position.clone().addScaledVector(off,-0.6)),2,H*0.004,4,false),CUR.sm);g.add(st);}
+  g.userData={berry:true,worldH:H,worldW:H*0.45};return g;
+}
 function makeRelief(name,rr){
+  if(/currant/.test(name))return makeCurrant(name,rr);
   if(/rasp|bberry/.test(name)||!REFI[name]||!REFI[name].width)return makeRaspberry(name,rr);
   var rf=reliefOf(name),H=SPR_H[name]*(0.92+rr()*0.16),W=H*rf.asp,g=new THREE.Group(),fl=rr()<0.5?-1:1;
   var a=new THREE.Mesh(rf.front,rf.mat),b=new THREE.Mesh(rf.back,rf.matB||rf.mat);

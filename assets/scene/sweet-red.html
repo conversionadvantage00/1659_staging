@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1659 Sweet Red · It starts with the fruit</title>
+<meta name="description" content="1659 Sweet Red: violets and berries with a fruit-pastille softness, raspberry, plums and a little spice.">
+<link rel="stylesheet" href="../fonts/scene-fonts.css">
+<!--
+  Asset provenance: bottle pack shot = client-supplied 1659 Sweet Red cutout.
+  Fruit cut-outs: Pexels photos (Pexels licence, free for commercial use, no credit required):
+  4055719, 12564122, 31494221, 5475175, 5946065, 7440388 (pexels.com/photo/<id>/).
+  Raspberries, blackberries and red currants are built in 3D. The wine itself (vortex sheets, crown splash, droplets),
+  the fruit relief and lighting, smoke and all motion are generated in real time with Three.js.
+-->
+<link rel="stylesheet" href="scene.css?v=20261215b">
+<style>:root{--lime:#E85A6E;--lime-rgb:232,90,110;--lime-hi:#F07686;--on-lime:#1C0508;--stage:#080304}</style>
+
+</head>
+<body>
+<header class="nav" role="banner">
+  <a class="brand" href="#" aria-label="1659 South Africa, home"><b>1659</b><span>South Africa</span></a>
+  <nav aria-label="Main"><ul>
+    <li><a href="#scene">Wines</a></li>
+    <li><a href="#next">Events</a></li>
+    <li><a href="#next">Our story</a></li>
+    <li><a class="hot" href="#next">It’s Wine Time</a></li>
+  </ul></nav>
+</header>
+
+<main>
+<section id="scene" aria-label="1659 Sweet Red">
+  <div class="stage" id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="poster-glow" aria-hidden="true"></div>
+    <img class="poster" id="bottleImg" alt="Bottle of 1659 Sweet Red" src="img/bottle-sweet-hd.webp" width="504" height="1989">
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="grain" id="grain" aria-hidden="true"></div>
+
+    <div class="beat b-intro" aria-hidden="true">
+      <div class="kicker"><span>04 / 04</span><i></i><span>Sweet Red</span></div>
+      <h1><span class="line"><span class="w">It</span> <span class="w">starts</span> <span class="w">with</span></span><span class="line"><span class="w">the</span> <span class="w">fruit.</span></span></h1>
+      <div class="cue"><span>Scroll to begin</span><i></i></div>
+    </div>
+
+    <div class="beat b-nose" aria-hidden="true">
+      <div class="note-label">On the nose</div>
+      <div class="note-line">Violets and berries, with a fruit-pastille softness.</div>
+    </div>
+
+    <div class="beat b-palate" aria-hidden="true">
+      <div class="note-label">On the palate</div>
+      <div class="note-line">Raspberry, plums and a little spice, with a sweet finish.</div>
+    </div>
+
+    <div class="beat b-final">
+      <div class="eyebrow fx-a"><span>04</span><i></i><span>The indulgent one</span></div>
+      <h2 aria-label="Sweet Red"><span class="line" aria-hidden="true"><span class="w">Sweet</span></span><span class="line" aria-hidden="true"><em class="w">Red</em></span></h2>
+      <p class="reveal">Save the best for now. Violets, berries and a fruit-pastille softness, with raspberry, plums and a little spice.</p>
+      <div class="specs reveal">
+        <dl><dt>Style</dt><dd>Medium-bodied &amp; fruit-driven</dd></dl>
+        <dl><dt>Pairs with</dt><dd>Filet mignon · Dinner parties</dd></dl>
+        <dl><dt>Alcohol</dt><dd>13.41% vol</dd></dl>
+      </div>
+      <div class="ctas reveal">
+        <a class="btn btn-solid" href="#buy">Find a bottle</a>
+        <a class="btn btn-ghost" href="#winetime">Find your wine time ↓</a>
+      </div>
+    </div>
+
+    <ol class="rail" aria-label="The 1659 range">
+      <li><a href="#scene" aria-label="01, Sauvignon Blanc"><i></i>01</a></li>
+      <li><a href="#next" aria-label="02, Natural Sweet Rosé"><i></i>02</a></li>
+      <li><a href="#next" aria-label="03, Classic Red"><i></i>03</a></li>
+      <li><a href="#scene" aria-current="true" aria-label="04, Sweet Red"><i></i>04</a></li>
+    </ol>
+    <div class="progress" aria-hidden="true"><b id="bar"></b></div>
+    <div class="gl-note" id="glNote" role="status" hidden><span id="glNoteText"></span><button type="button" id="glPlay" hidden>Play the animation</button></div>
+  </div>
+</section>
+
+<section class="next" id="next" aria-labelledby="next-title">
+  <div class="next-inner">
+    <div>
+      <div class="eyebrow"><span>01</span><i></i><span>Up next</span></div>
+      <h3 id="next-title">Sauvignon <em>Blanc</em></h3>
+    </div>
+    <div>
+      <p>Ripe tropical fruit, with subtle hints of lime. Back to the start of the range.</p>
+      <a class="more" href="#scene">Scene coming soon</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>
+  <span>© 2026 1659 Historic Wine</span>
+  <span>Enjoy responsibly. Not for sale to persons under the age of 18.</span>
+</footer>
+
+<script>window.REFDATA={"plum_half_a": "img/plum_half_a.webp", "plum_half_c": "img/plum_half_c.webp", "plum_whole_a": "img/plum_whole_a.webp", "plum_pair": "img/plum_pair.webp", "violet_a": "img/violet_a.webp", "violet_b": "img/violet_b.webp", "violet_bunch": "img/violet_bunch.webp", "cinnamon": "img/cinnamon.webp"};</script>
+<script src="../js/vendor/three.min.js"></script>
+
+<script src="../js/vendor/gsap.min.js"></script>
+<script src="../js/vendor/ScrollTrigger.min.js"></script>
+<script src="../js/vendor/lenis-1.1.13.min.js"></script>
+<script>/* Sweet Red: fruit, colours and sizes for the shared scene engine (engine.js) */
+window.WINE={"real": true, "liqTint": [0.94, 0.3, 0.36], "stage": 525060, "bgA": "rgba(74,14,26,0.85)", "bgB": "rgba(34,7,13,0.6)", "bgC": "rgba(8,3,4,0)", "envSide": 16045274, "envBack": 11024978, "hemi": 7616074, "rim": 15489652, "edge": 15764122, "floorBase": [0.022, 0.011, 0.014], "floorPool": [0.32, 0.11, 0.15], "floorHot": [0.24, 0.05, 0.08], "floorRing": [0.85, 0.36, 0.46], "ribbon": 14703216, "dropMat": 14181496, "drop": ["226,96,114", "210,74,94", "236,118,134", "255,222,228", "200,44,70"], "sprRim": [0.96, 0.45, 0.55], "water": 14708872, "smoke": 11044494, "motes": 16040652, "plate": 15239840, "bottlePx": [504, 1989], "bCap": 0.798, "bLab": [0.178, 0.598], "wineTint": [1.0, 1.0, 1.0], "wineSat": 1.0, "wineEdge": [0.72, 0.6, 0.64], "wineGlow": [0.12, 0.008, 0.016], "capTex": 1.0, "capGain": 1.15, "sprH": {"plum_half_a": 0.5, "plum_half_c": 0.5, "plum_whole_a": 0.48, "plum_pair": 0.7, "violet_a": 0.62, "violet_b": 0.44, "violet_bunch": 0.62, "cinnamon": 0.5, "currant_a": 0.58, "currant_b": 0.5, "bberry_a": 0.3, "rasp_a": 0.32, "rasp_b": 0.3, "rasp_trio": 0.52}, "relTint": {"plum_half": {"grad": [[26, 3, 12], [196, 34, 56]], "lmax": 200, "gam": 1.3}, "plum_whole": {"sat": 1.05, "mul": [0.88, 0.82, 0.95]}, "plum_pair": {"sat": 1.05, "mul": [0.88, 0.82, 0.95]}}, "relMat": {"plum_half": {"fz": 0.1, "cc": 0.12, "rough": 0.9, "env": 0.04, "sss": 0.4, "back": [0.16, 0.05, 0.12]}, "plum_whole": {"rough": 0.35, "cc": 0.8}, "plum_pair": {"rough": 0.35, "cc": 0.8}, "violet": {"depth": 0.22, "rough": 0.6, "cc": 0.0, "env": 0.2, "sss": 1.4}, "cinnamon": {"rough": 0.8, "cc": 0.0, "env": 0.3, "sss": 0.2, "nrm": 1.2}}, "order": ["rasp_a", "plum_whole_a", "violet_b", "currant_a", "rasp_trio", "plum_half_a", "cinnamon", "rasp_b", "violet_a", "plum_pair", "currant_b", "rasp_trio", "violet_bunch", "plum_whole_a", "rasp_a", "bberry_a", "plum_half_c", "currant_a", "rasp_b", "violet_b", "rasp_trio", "cinnamon", "plum_pair", "currant_b", "rasp_a", "violet_a", "plum_half_a", "rasp_b", "currant_a", "violet_bunch", "rasp_trio"]};</script>
+<script src="engine.js?v=20261215c"></script>
+</body>
+</html>
