@@ -1,5 +1,9 @@
 # 1659 staging: changelog
 
+## 2026-12-20: slider bottles the same size
+
+- The wine time slider now uses the tightly cropped bottle images (the same ones as the Pick your bottle shelf). The old images had different empty space around each bottle, so the Natural Sweet Rosé showed about 18% shorter than the others. All four now stand the same height on the same baseline, desktop and phone. (`assets/js/slider.js`, `index.html`)
+
 ## 2026-12-20: statement line restored in full
 
 - The statement under the bottle shelf now reads "Wine doesn’t need an occasion. Sometimes it is the occasion." on two lines, as on the original site; the first sentence had been left out. (`index.html`)
