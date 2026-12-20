@@ -2,7 +2,7 @@
    2026-12-15: each [data-fx] button names its wine (data-fx="natural-sweet-rose"); an empty one means Sauvignon Blanc.
    The pop-up loads that wine's scene, and swaps it when a different wine is opened.
    It used to sit in the middle of the page and took about six screens of scrolling. Now it opens from the
-   "Taste the fruit" button on the Sauvignon Blanc panel and from the Sauvignon Blanc arch in the hero.
+   "Taste the fruit" buttons on the wine panels (the hero arch button was removed 2026-12-20).
    The scene loads only the first time someone opens it. Inside the pop-up you scroll through the story as before;
    the close button or Esc puts you back where you were. Replaces splash.js. */
 (function () {

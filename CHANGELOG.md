@@ -1,5 +1,9 @@
 # 1659 staging: changelog
 
+## 2026-12-20: hero arch label removed
+
+- The "Taste the fruit +" label that appeared on the Sauvignon Blanc arch in the desktop hero is gone (only one of the four arches had it). The fruit stories still open from the "Taste the fruit" buttons on each wine panel. (`index.html`, `assets/css/style.css`)
+
 ## 2026-12-20: polish round (from the site audit)
 
 - **Fruit pop-up loads ahead of time.** The Sauvignon Blanc scene loads quietly a few seconds after the page settles, and any wine loads when its "Taste the fruit" button is hovered, focused or touched, so the pop-up opens on fruit instead of a black wait. Skipped when the phone asks to save data. (`assets/js/fruit.js`)
