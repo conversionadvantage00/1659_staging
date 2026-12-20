@@ -1,8 +1,8 @@
 # 1659 staging: changelog
 
-## 2026-12-20: moving Sauvignon Blanc arch in the hero
+## 2026-12-20: hero arch back to the still photo
 
-- The Sauvignon Blanc arch in the desktop hero now plays a silent 9-second picnic loop (Megan's Gemini-generated clip, cropped to the arch, sound removed, last second blended into the first so it loops without a jump). Gemini's own bottle in the clip has a wrong label, so the crop keeps it hidden behind our real packshot. 1.5 MB, desktop only: phones, reduced motion and data saver keep the still frame, and it pauses when the hero is off screen. (`assets/video/`, `index.html`, `assets/css/style.css`)
+- The Sauvignon Blanc arch video is parked until better clips are found; the arch shows the original still photo again. The clip and its scripts are kept in `~/Documents/Projects/1659-microsite/archive/hero-video-2026-12-20/`. (`index.html`, `assets/css/style.css`, `assets/video/` removed)
 
 ## 2026-12-20: hero arch label removed
 
