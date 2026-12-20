@@ -1008,3 +1008,9 @@ aside.ck{padding:0;width:min(380px,calc(100vw - 32px));background:#000;border:0;
 @keyframes ckBubble{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ck.is-in .ck__typing{display:none}.ck.is-in .ck__b,.ck.is-in [data-ck-view="main"] .ck__btns,.ck.is-in [data-ck-view="main"] .ck__link{animation:none}}
 @media (max-width:600px){aside.ck{left:12px;right:12px;width:auto;padding:0}}
+
+/* 2026-12-20: hero Sauvignon Blanc arch video (index.html). The poster frame sits underneath as the background; the clip fades in once it plays */
+.hd__ph{overflow:hidden}
+.hero__img .hd__vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;opacity:0;transition:opacity .6s cubic-bezier(.2,.7,.2,1)}
+.hero__img .hd__vid.is-on{opacity:1}
+.hd__ph::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 -40px 50px -30px rgba(0,0,0,.4);pointer-events:none}
