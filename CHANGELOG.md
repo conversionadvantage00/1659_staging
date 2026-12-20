@@ -1,5 +1,9 @@
 # 1659 staging: changelog
 
+## 2026-12-20: statement line restored in full
+
+- The statement under the bottle shelf now reads "Wine doesn’t need an occasion. Sometimes it is the occasion." on two lines, as on the original site; the first sentence had been left out. (`index.html`)
+
 ## 2026-12-20: hero arch back to the still photo
 
 - The Sauvignon Blanc arch video is parked until better clips are found; the arch shows the original still photo again. The clip and its scripts are kept in `~/Documents/Projects/1659-microsite/archive/hero-video-2026-12-20/`. (`index.html`, `assets/css/style.css`, `assets/video/` removed)

@@ -1008,3 +1008,6 @@ aside.ck{padding:0;width:min(380px,calc(100vw - 32px));background:#000;border:0;
 @keyframes ckBubble{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ck.is-in .ck__typing{display:none}.ck.is-in .ck__b,.ck.is-in [data-ck-view="main"] .ck__btns,.ck.is-in [data-ck-view="main"] .ck__link{animation:none}}
 @media (max-width:600px){aside.ck{left:12px;right:12px;width:auto;padding:0}}
+
+/* 2026-12-20: the two-sentence statement splits evenly on narrow screens instead of leaving "occasion." alone */
+.statement .st__l{display:block;text-wrap:balance}
