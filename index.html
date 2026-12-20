@@ -13,7 +13,7 @@
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/baskervville-normal-latin.woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css?v=20261212">
 <link rel="preload" as="image" href="assets/img/hero.webp" media="(min-width: 900px)" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/style.css?v=20261213e">
+<link rel="stylesheet" href="assets/css/style.css?v=20261220b">
 <!-- icons -->
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/meta/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/img/meta/favicon-16.png">
@@ -62,11 +62,20 @@
   </div>
 </div>
 
-<!-- COOKIE CONSENT CARD (2026-12-11, same engine as Head over Hills). Appears after the age gate, bottom left, page stays usable. -->
+<!-- COOKIE CONSENT CARD (2026-12-11, same engine as Head over Hills; Instagram DM look 2026-12-20). Appears once the visitor scrolls past the hero headline (or after 12s), bottom left, page stays usable. -->
 <aside class="ck" id="ck" role="region" aria-label="Cookie choices" tabindex="-1" data-lenis-prevent hidden>
+  <!-- 2026-12-20: restyled as an Instagram DM from 1659_wines, matching the enquiry form. The consent text is unchanged. -->
+  <header class="dm__head ck__head" aria-hidden="true">
+    <span class="dm__avatar"><img src="assets/img/logo-white-360.webp" width="360" height="360" alt=""></span>
+    <div class="dm__who"><b>1659_wines</b><small class="ck__sub">Cookie settings</small></div>
+  </header>
   <div class="ck__view" data-ck-view="main">
-    <h2 class="ck__title">Your privacy <em>matters.</em></h2>
-    <p class="ck__text">We use essential cookies to keep our website working. With your permission, we may also use optional cookies to understand how visitors use our website and improve your experience. <button type="button" class="ck__inl" data-ck="policy">Cookie Policy</button></p>
+    <h2 class="ck__sr">Your privacy matters.</h2>
+    <div class="dm__thread ck__thread">
+      <p class="ck__typing" aria-hidden="true"><i></i><i></i><i></i></p>
+      <p class="dm__bubble ck__b">Quick one before you pour.</p>
+      <p class="dm__bubble ck__b ck__text">We use essential cookies to keep our website working. With your permission, we may also use optional cookies to understand how visitors use our website and improve your experience. <button type="button" class="ck__inl" data-ck="policy">Cookie Policy</button></p>
+    </div>
     <div class="ck__btns">
       <button class="ck__btn" type="button" data-ck="accept">Accept all</button>
       <button class="ck__btn" type="button" data-ck="reject">Reject optional</button>
@@ -74,7 +83,8 @@
     <button class="ck__link" type="button" data-ck="manage">Manage preferences</button>
   </div>
   <div class="ck__view" data-ck-view="pick" hidden>
-    <h2 class="ck__title">Cookie <em>preferences.</em></h2>
+    <h2 class="ck__sr">Cookie preferences.</h2>
+    <div class="dm__thread ck__thread"><p class="dm__bubble">Pick what you're happy with.</p></div>
     <ul class="ck__rows" id="ckpList"></ul>
     <div class="ck__btns">
       <button class="ck__btn" type="button" data-ck="save">Save preferences</button>
@@ -465,11 +475,11 @@
 <script src="assets/js/vendor/gsap.min.js"></script>
 <script src="assets/js/vendor/ScrollTrigger.min.js"></script>
 <script src="assets/js/lenis.min.js"></script>
-<script src="assets/js/privacy.js?v=20261212"></script>
+<script src="assets/js/privacy.js?v=20261220a"></script>
 <script src="assets/js/main.js?v=20261212b"></script>
 <script src="assets/js/sky.js?v=20261212"></script>
-<script src="assets/js/fruit.js?v=20261215e"></script>
-<script src="assets/js/slider.js?v=20261212b"></script>
+<script src="assets/js/fruit.js?v=20261220a"></script>
+<script src="assets/js/slider.js?v=20261220a"></script>
 <script src="assets/js/phone-slider.js?v=20261212"></script>
 <script src="assets/js/buy.js?v=20261213a"></script>
 </body>

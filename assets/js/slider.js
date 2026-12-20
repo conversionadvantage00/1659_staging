@@ -208,6 +208,16 @@
     el.addEventListener('click', () => goTo(i, 0.9, 'manual'));
     stopsEl.appendChild(el); return el;
   });
+  /* 2026-12-20: phones hide the time labels under the track, so they get four mood words instead (one per wine) */
+  const MOODS = ['Lunch', 'Golden hour', 'Game night', 'Late night'];
+  const moodsEl = document.createElement('div'); moodsEl.className = 'wt__moods';
+  const moodBtns = WINES.map((w, wi) => {
+    const el = document.createElement('button'), n = BEATS.findIndex(b => b.wine === wi && b.type === 'info');
+    el.type = 'button'; el.textContent = MOODS[wi]; el.setAttribute('aria-label', `${MOODS[wi]}: ${w.name}`);
+    el.addEventListener('click', () => goTo(n, 0.9, 'manual'));
+    moodsEl.appendChild(el); return el;
+  });
+  stopsEl.after(moodsEl);
   for (let i = 1; i < NB; i++) { const t = document.createElement('i'); t.style.left = (KNOT[i] / TOTAL * 100) + '%'; if (i % 3 === 0) t.className = 'wine'; pTicks.appendChild(t); }
   const nearestBeat = T => { let n = 0, best = 1e9; BEATS.forEach((b, i) => { const d = Math.abs(b.m - T); if (d < best) { best = d; n = i; } }); return n; };
 
@@ -288,6 +298,7 @@
     active = n;
     const b = BEATS[n], w = WINES[b.wine], id = ++swapping, face = faceOf(b);
     stopBtns.forEach((s, i) => s.classList.toggle('is-on', i === n));
+    moodBtns.forEach((m, i) => m.classList.toggle('is-on', i === BEATS[n].wine));
     glowEl.style.setProperty('--wine', w.glow);
     if (first || rm) {
       fillFace(b, w); setBottle(w); bottleWine = b.wine;
@@ -422,5 +433,13 @@
   /* ---------- go ---------- */
   if (window.WineSky) WineSky.init($('#wtScene'), stageEl, $('.wt__bottle'));
   updatePlayUI();
+  /* 2026-12-20: open on the visitor's own time of day, snapped to the wine for it. Mornings open on lunch
+     (wine time starts at noon); after 21:30 and through the small hours it is Sweet Red on the couch. */
+  (() => {
+    const d = new Date(), m = d.getHours() * 60 + d.getMinutes();
+    const wine = m >= 1290 || m < 240 ? 3 : m >= 1140 ? 2 : m >= 1019 ? 1 : 0;
+    const n = BEATS.findIndex(b => b.wine === wine && b.type === 'info');
+    if (n > 0) { S.T = BEATS[n].m; S.tau = tauOfT(S.T); lastT = S.T; }
+  })();
   render();
 })();

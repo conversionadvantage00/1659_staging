@@ -1,0 +1,12 @@
+# 1659 staging: changelog
+
+## 2026-12-20: polish round (from the site audit)
+
+- **Fruit pop-up loads ahead of time.** The Sauvignon Blanc scene loads quietly a few seconds after the page settles, and any wine loads when its "Taste the fruit" button is hovered, focused or touched, so the pop-up opens on fruit instead of a black wait. Skipped when the phone asks to save data. (`assets/js/fruit.js`)
+- **Cookie card restyled as an Instagram DM** from 1659_wines, matching the enquiry form: typing dots, "Quick one before you pour.", the unchanged consent text, Accept all and Reject optional as reply buttons, preferences in the same chat card. It now waits until the visitor scrolls past the hero headline (or 12 seconds) so it no longer covers it. Optional cookies still stay off until people choose. (`index.html`, `assets/css/style.css`, `assets/js/privacy.js`)
+- **One primary button style.** Solid red for main actions (Taste the fruit and the hero arch label were lime), white outline for secondary. Lime stays as the Sauvignon Blanc accent only. (`assets/css/style.css`)
+- **Wine time slider opens at the visitor's own time of day,** snapped to that time's wine: mornings open on lunch, late nights on Sweet Red. (`assets/js/slider.js`)
+- **Phone mood words under the slider:** Lunch, Golden hour, Game night, Late night, each jumps to its wine. Desktop already had time labels. (`assets/js/slider.js`, `assets/css/style.css`)
+- **Gold glows removed** behind the age gate and the Pick your bottle section; they showed as a beige spotlight on some monitors. (`assets/css/style.css`)
+- Not changed on purpose: the shelf already greys out the picked wine, so the others are not dimmed.
+- Known, not changed: "Download tasting note" touches its border at desktop widths around 1200px.

@@ -196,5 +196,15 @@
 
   state = read();
   if (state) activate();
-  else whenOfAge(function () { setTimeout(function () { show('main'); }, reduce ? 0 : 1200); });
+  /* 2026-12-20: the card used to arrive 1.2s after the age gate and sat on the hero headline. It now waits until the
+     visitor scrolls past the headline, or 12 seconds, whichever comes first. Optional cookies still stay off until
+     they choose, so waiting changes nothing about consent. */
+  else whenOfAge(function () {
+    var shown = false, t;
+    function go() { if (shown) return; shown = true; clearTimeout(t); window.removeEventListener('scroll', onScroll); show('main'); }
+    function onScroll() { if (window.scrollY > window.innerHeight * 0.35) go(); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    t = setTimeout(go, 12000);
+    onScroll();
+  });
 })();

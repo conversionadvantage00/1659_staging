@@ -663,7 +663,7 @@ html.lenis,html.lenis body{height:auto}
 /* age gate: full screen, page held still behind it. Only shows while html has .age-ask */
 .age{display:none}
 html.age-ask{overflow:hidden}
-html.age-ask .age{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px var(--pad);background:radial-gradient(ellipse at 50% 38%,rgba(134,117,77,.28),transparent 62%),rgba(0,0,0,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow-y:auto;animation:ageIn .9s cubic-bezier(.2,.7,.2,1) both}
+html.age-ask .age{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px var(--pad);background:rgba(0,0,0,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);overflow-y:auto;animation:ageIn .9s cubic-bezier(.2,.7,.2,1) both}
 html.age-leaving .age{animation:ageOut .7s cubic-bezier(.4,0,.2,1) both}
 .age__box{width:min(560px,100%);display:grid;justify-items:center;gap:18px;text-align:center}
 .age__box>div{display:grid;justify-items:center;gap:16px}
@@ -820,7 +820,7 @@ h1,h2,h3,.hero__line--big,.scene__name,.igp__tile h3,.age__title,.ck__title,.pol
 
 /* BUY: "Pick your bottle". Instagram story rings; tap one and the bottle flies down to the stage, hearts float up,
    and the card links to wine.co.za. Bottles use tight crops (assets/img/bottle-*.webp) so all four are the same size. */
-.buy{position:relative;padding:var(--sp) var(--pad);overflow:hidden;background:radial-gradient(60% 50% at 50% 62%,rgba(134,117,77,.14),transparent 70%),var(--bg)}
+.buy{position:relative;padding:var(--sp) var(--pad);overflow:hidden;background:var(--bg)}  /* 2026-12-20: gold glow removed, it read as a beige patch on Megan's monitor */
 .buy__head{text-align:center;max-width:760px;margin:0 auto}
 .buy__head h2{font-size:clamp(40px,4.6vw,72px);font-weight:500;line-height:1;letter-spacing:-.015em;text-wrap:balance}
 .buy__head h2 em{color:var(--gold-text)}
@@ -871,7 +871,6 @@ h1,h2,h3,.hero__line--big,.scene__name,.igp__tile h3,.age__title,.ck__title,.pol
 .buy__text{margin-top:14px;color:#e6e0d6;max-width:440px}
 .buy__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 .buy__btns .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px}
-.buy__btns .btn--solid:hover{background:#d4143a;border-color:#d4143a;color:#fff}
 .buy__where{margin-top:14px;font-size:14px;color:#aaa;max-width:420px}
 .buy__small{margin-top:22px;font-size:13px;color:#888}
 @media (max-width:899px){
@@ -956,16 +955,63 @@ h1,h2,h3,.hero__line--big,.scene__name,.igp__tile h3,.age__title,.ck__title,.pol
 /* no scroll cue of our own: the scene shows "Scroll to begin" itself */
 
 /* "Taste the fruit" on the Sauvignon Blanc panel: sits under the tasting note button, lime to match the scene */
-.btn--fx{display:block;width:100%;margin-top:12px;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#10140a;background:#C9E265;border-color:#C9E265;padding:14px 20px;text-align:center;white-space:nowrap}
+/* 2026-12-20: one primary button across the site (solid red, white on hover); lime stays a Sauvignon Blanc accent only */
+.btn--fx{display:block;width:100%;margin-top:12px;cursor:pointer;font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#fff;background:var(--red);border-color:var(--red);padding:14px 20px;text-align:center;white-space:nowrap}
 .btn--fx span{margin-left:8px}
-.btn--fx:hover{background:#fff;border-color:#fff}
+.btn--fx:hover{background:#fff;border-color:#fff;color:var(--bg)}
 @media (min-width:900px){.btn--fx{font-size:clamp(13px,.95vw,16px);padding:clamp(15px,1.2vw,20px) clamp(22px,1.6vw,30px)}}
 
 /* the Sauvignon Blanc arch in the desktop hero opens it too: a soft lime ring and a label on hover */
 .hd__open{position:absolute;left:calc(5/2000*100%);top:calc(95/1028*100%);width:calc(410/2000*100%);aspect-ratio:410/840;z-index:6;
   padding:0;border:0;background:none;cursor:pointer;border-radius:999px 999px 0 0;display:grid;align-items:end;justify-items:center}
-.hd__open span{margin-bottom:8%;padding:10px 18px;border-radius:999px;background:#C9E265;color:#10140a;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+.hd__open span{margin-bottom:8%;padding:10px 18px;border-radius:999px;background:var(--red);color:#fff;font-size:12px;letter-spacing:.16em;text-transform:uppercase;
   white-space:nowrap;opacity:0;translate:0 10px;transition:opacity .35s,translate .35s}
 .hd__open:hover span,.hd__open:focus-visible span{opacity:1;translate:0 0}
-.hd__open:focus-visible{outline:2px solid #C9E265;outline-offset:4px}
+.hd__open:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media (max-width:899px){.hd__open{display:none}}
+
+/* 2026-12-20: phone mood words under the slider (slider.js), one per wine; the active one is white, the rest quiet */
+.wt__moods{display:none}
+@media (max-width:899px){
+  .wt__moods{display:flex;justify-content:space-between;gap:8px;margin-top:14px;padding:0 4px}
+  .wt__moods button{padding:10px 2px;font:inherit;font-style:italic;font-size:15px;line-height:1.2;white-space:nowrap;color:rgba(255,255,255,.55);text-align:center;transition:color .4s cubic-bezier(.2,.7,.2,1)}
+  .wt__moods button.is-on{color:#fff}
+}
+
+/* 2026-12-20: cookie card as an Instagram DM from 1659_wines (same parts as the enquiry form: .dm__head, .dm__bubble).
+   Overrides the corner-card look above; privacy.js is unchanged. */
+aside.ck{padding:0;width:min(380px,calc(100vw - 32px));background:#000;border:0;border-radius:18px;box-shadow:0 30px 60px -24px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.12);font-family:'Inter',system-ui,-apple-system,sans-serif}
+.ck__head{padding:12px 14px}
+.ck__head .dm__avatar{width:34px;height:34px}
+.ck__head .dm__who b{font-size:14px}
+.ck .ck__sub::before{display:none}
+.ck__sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ck .ck__view{gap:0;padding-bottom:12px}
+.ck__thread{padding:16px 14px 6px;gap:5px}
+.ck .dm__bubble{max-width:92%;font-size:14px;line-height:1.42}
+.ck .ck__text{color:#fff}
+.ck .ck__inl{color:#fff;font-weight:600;text-decoration:none;margin:0}
+@media (hover:hover){.ck .ck__inl:hover{text-decoration:underline;text-underline-offset:3px}}
+.ck .ck__btns{grid-template-columns:1fr 1fr;gap:8px;padding:10px 14px 0;margin:0}
+.ck .ck__btn{min-height:42px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:transparent;font-size:13.5px;letter-spacing:0;text-transform:none;font-weight:600}
+.ck .ck__btn:first-child{background:var(--red);border-color:var(--red)}
+@media (hover:hover){.ck .ck__btn:hover{background:#fff;color:#000;border-color:#fff}}
+.ck .ck__link{justify-self:center;margin-top:8px;padding:6px 0;border:0;font-size:12.5px;color:#a8a8a8}
+@media (hover:hover){.ck .ck__link:hover{color:#fff}}
+.ck .ck__rows{margin:6px 14px 0;padding:0 12px;background:#121212;border-radius:14px}
+.ck .ck__row{border-color:rgba(255,255,255,.08)}
+.ck .ck__row:first-child{border-top:0}.ck .ck__row:last-child{border-bottom:0}
+.ck .ck__row b{font-size:14px}.ck .ck__row i{font-size:12.5px}
+/* the "typing..." moment, then the two messages pop in */
+.ck__typing{display:none}
+.ck.is-in .ck__typing{display:flex;gap:4px;align-items:center;width:max-content;overflow:hidden;padding:13px 15px;border-radius:20px 20px 20px 6px;background:#262626;animation:ckTyping .95s cubic-bezier(.4,0,.2,1) both}
+.ck__typing i{width:6px;height:6px;border-radius:50%;background:#a8a8a8;animation:ckDot 1s ease-in-out infinite}
+.ck__typing i:nth-child(2){animation-delay:.15s}.ck__typing i:nth-child(3){animation-delay:.3s}
+.ck.is-in .ck__b{animation:ckBubble .45s cubic-bezier(.2,.7,.2,1) both;transform-origin:0 100%}
+.ck.is-in .ck__b:nth-of-type(2){animation-delay:.9s}.ck.is-in .ck__b:nth-of-type(3){animation-delay:1.25s}
+.ck.is-in [data-ck-view="main"] .ck__btns,.ck.is-in [data-ck-view="main"] .ck__link{animation:ckBubble .45s cubic-bezier(.2,.7,.2,1) 1.6s both}
+@keyframes ckTyping{0%,78%{opacity:1;max-height:40px;padding-top:13px;padding-bottom:13px;margin-bottom:0}100%{opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-bottom:-5px}}
+@keyframes ckDot{0%,60%,100%{opacity:.35;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes ckBubble{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ck.is-in .ck__typing{display:none}.ck.is-in .ck__b,.ck.is-in [data-ck-view="main"] .ck__btns,.ck.is-in [data-ck-view="main"] .ck__link{animation:none}}
+@media (max-width:600px){aside.ck{left:12px;right:12px;width:auto;padding:0}}

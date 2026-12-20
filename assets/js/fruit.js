@@ -75,6 +75,30 @@
     }, rm ? 0 : 450);
   }
 
+  /* 2026-12-20: load the scene before anyone clicks, so the pop-up opens on fruit, not on a black "Pouring..." wait.
+     The scene sits idle until it is shown (the engine only draws while vis is true), so loading it early costs
+     only the download. Sauvignon Blanc warms up a few seconds after the page settles; any other wine warms up
+     when the pointer or keyboard reaches its button. Skipped when the visitor has asked their phone to save data. */
+  function warm(key) {
+    if (open) return;
+    var w = WINES[key || 'sauvignon-blanc'] || WINES['sauvignon-blanc'];
+    if (loaded === w.src) return;
+    loaded = w.src; ready = false; fx.classList.remove('is-ready', 'is-end', 'is-started');
+    frame.src = w.src;
+    frame.title = '1659 ' + w.name + ' scroll animation';
+    fx.setAttribute('aria-label', '1659 ' + w.name + ': it starts with the fruit');
+  }
+  var saveData = navigator.connection && navigator.connection.saveData;
+  if (!saveData) {
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1); };
+    var later = function () { setTimeout(function () { idle(function () { warm('sauvignon-blanc'); }); }, 2500); };
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later);
+    openers.forEach(function (b) {
+      var k = function () { warm(b.getAttribute('data-fx')); };
+      b.addEventListener('pointerenter', k); b.addEventListener('focus', k); b.addEventListener('touchstart', k, { passive: true });
+    });
+  }
+
   openers.forEach(function (b) { b.addEventListener('click', show); });
   closeBtn.addEventListener('click', function () { hide(); });
   document.addEventListener('keydown', function (e) {
